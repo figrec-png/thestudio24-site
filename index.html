@@ -4,14 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0a0b" />
+    <meta name="request-form" content="https://docs.google.com/forms/d/e/1FAIpQLSdgdHWszZNxS0ZYqh53ENtwLiSZ64dax0iHFY9lQsHsKyh5DQ/viewform">
     <link rel="canonical" href="https://thestudio24.com/"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'"><title>Studio 24 · Video editing in your browser</title>
     <meta
       name="description"
       content="Edit video to the beat, add titles and export in 1080p. Free to use without an account."
     />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/home.css?v=mobile2" />
-    <script type="module" src="/home.mjs?v=mobile2"></script>
+    <link rel="stylesheet" href="/home.css?v=studio4" />
+    <script type="module" src="/home.mjs?v=studio4"></script>
   </head>
   <body>
     <main>
@@ -28,7 +29,7 @@
           >
           <nav>
             <button id="watch">Watch demo ▶</button><button id="manage" hidden>Requests</button
-            ><button id="login" hidden>Legacy member sign in <span>↗</span></button
+            ><button id="login">Member sign in <span>↗</span></button
             ><button id="logout" hidden>Sign out</button>
           </nav>
         </header>
@@ -39,7 +40,10 @@
             Cut footage to the beat. Add titles. Export in 1080p. All in your browser, with your media on
             your device.
           </p>
-          <a class="cta" id="request" href="/editor/">Open editor <span aria-hidden="true">›</span></a>
+          <div class="launchActions">
+            <a class="cta" id="request" href="/editor/">Open editor <span aria-hidden="true">›</span></a>
+            <a id="memberTools" href="/?member-editor">AI Director &amp; RunPod <span>↗</span></a>
+          </div>
         </div>
         <div class="deck" aria-label="Studio 24 demo reel">
           <div class="transport">

@@ -40,13 +40,13 @@ export function setupHub({
    <div class="hubbody">
    <div id="linksPane">
     <h2>Connections</h2>
-    <p id="linkHelp">${desktop ? 'Keys entered here stay in memory until you disconnect or quit Studio 24. Each key goes only to its provider. Saved RunPod access stays on this Mac.' : 'Direct API connections require the desktop app. Here, copy your brief into a chat and paste the shot list back in AI Director.'}</p>
+    <p id="linkHelp">${desktop ? 'Keys entered here stay in memory until you disconnect or quit Studio 24. Each key goes only to its provider. Saved RunPod access stays on this Mac.' : '<a href="/?member-editor" class="memberLink">Sign in for direct connections ↗</a><br>Approved members can connect OpenAI, Claude, Gemini and RunPod, then plan and review shots in the storyboard.'}</p>
     <div id="providers"></div>
-    <p>${desktop ? 'API use and GPU rentals may cost extra. Checking a connection never generates shots or rents a GPU.' : 'This web editor does not collect API keys. Render storyboard files in the desktop app.'}</p>
+    <p>${desktop ? 'API use and GPU rentals may cost extra. Checking a connection never generates shots or rents a GPU.' : 'The free workspace supports copy and paste planning. To move your edit, save the project with media in Projects, then open that file in the member editor.'}</p>
    </div>
    <div id="directorPane">
    <h2>Plan a sequence</h2>
-   <p>Turn an idea into timed shots. Review each prompt before sending it to the storyboard.</p>
+   <p>Use a chat and paste its response below, or <a href="/?member-editor" class="memberLink">sign in for AI generation and the storyboard ↗</a>.</p>
    <div id="roster" hidden><label>Character continuity<select id="identity"></select></label>
     <div class="hubrow" id="withImage" hidden><input type="checkbox" id="matchImage" style="width:auto;margin:0"><label for="matchImage">Use the reference as the opening frame of each appended shot. Rendering sends it to ComfyUI.</label></div>
     <p id="roleInfo"></p></div>

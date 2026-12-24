@@ -179,9 +179,9 @@ function view(next) {
     ],
     login: [
       'Member sign in',
-      'Enter your approved email address. We’ll send a one-time code, even if your invitation hasn’t arrived.',
+      'Sign in for the storyboard, OpenAI, Claude, Gemini and RunPod. Enter your approved email to receive a one-time code.',
       'Email me a code',
-      'Only approved members receive a sign-in code.',
+      'Members use their own keys. Providers may charge for generation or GPU time.',
     ],
     verify: [
       'Check your email',
@@ -218,7 +218,7 @@ function view(next) {
     fields[name].disabled = !show;
   }
   fields.code.value = '';
-  el('switch').hidden = next !== 'verify';
+  el('switch').hidden = !verify && !login;
   el('switch').textContent = login
     ? 'Request access instead'
     : verify
@@ -230,7 +230,7 @@ function view(next) {
 }
 el('dismiss').onclick = () => modal.close();
 modal.addEventListener('close', () => form.reset());
-el('switch').onclick = () => view('login');
+el('switch').onclick = () => view(mode === 'login' ? 'request' : 'login');
 // The public editor links are ordinary links and never require membership.
 el('login').onclick = () => (me.member ? location.assign('/?member-editor') : view('login'));
 el('logout').onclick = async () => {
@@ -251,7 +251,7 @@ form.onsubmit = async (e) => {
     if (action === 'verify') payload.code = fields.code.value;
     const data = await api(action, payload);
     if (action === 'verify') {
-      location.replace(data.admin ? '/?requests' : '/?member-editor');
+      location.replace(data.admin && location.search === '?requests' ? '/?requests' : '/?member-editor');
       return;
     }
     if (mode === action && modal.open) view(action === 'request' ? 'sent' : 'verify');
@@ -439,21 +439,25 @@ el('manage').onclick = manage;
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) location.reload();
 });
-// Only explicit legacy sign-in and administrator routes use the membership service.
-if (location.search === '?signin' || location.search === '?requests') {
+// Keep the free route available. A signed-in tab opens the member workspace by default.
+const signIn = location.search === '?signin';
+const requests = location.search === '?requests';
+if (signIn || requests || sessionStorage.getItem(slot)) {
   try {
     me = await api('me');
     if (me.member) {
-      if (location.search === '?signin') {
-        location.replace('/?member-editor');
-      } else if (me.admin) {
-        el('manage').hidden = false;
-        el('logout').hidden = false;
-        manage();
-      } else location.replace('/?member-editor');
-    } else view('login');
+      el('login').hidden = el('watch').hidden = true;
+      el('manage').hidden = !me.admin;
+      el('logout').hidden = false;
+      el('environment').textContent = 'Signed in · Projects stay on this device';
+      el('request').href = el('again').href = '/?member-editor';
+      el('memberTools').textContent = 'Open free workspace ↗';
+      el('memberTools').href = '/editor/';
+      if (requests && me.admin) manage();
+      else if (signIn || requests) location.replace('/?member-editor');
+    } else if (signIn || requests) view('login');
   } catch {
-    el('environment').textContent = 'Legacy sign-in temporarily unavailable. The public editor is still open.';
+    el('environment').textContent = 'Member access temporarily unavailable. The free editor is still open.';
   }
 }
 }

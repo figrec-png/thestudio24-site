@@ -4,7 +4,7 @@ import { bundle } from './bundle.mjs';
 import { studio } from './studio.mjs';
 import { caption } from './lyrics.mjs';
 import { icon } from './icons.mjs';
-import { setupHub, star, plug } from './hub.mjs';
+import { setupHub, star, plug } from './hub.mjs?v=studio4';
 import {
   fps,
   clamp,
@@ -149,6 +149,12 @@ $('direct').insertAdjacentHTML('afterbegin', star);
 $('links').insertAdjacentHTML('afterbegin', plug);
 $('direct').onclick = () => hub();
 $('links').onclick = () => hub(true);
+document.querySelectorAll('.memberLink').forEach(link=>{
+  link.addEventListener('click',e=>{
+    e.preventDefault();
+    leave('/?member-editor').catch(()=>toast('Open Projects to retry saving before switching workspaces.'));
+  });
+});
 function push() {
   pause();
   undo.push({ p: structuredClone(p), selected, head });
