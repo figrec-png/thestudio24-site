@@ -165,6 +165,9 @@ header {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+#mobileToolsBtn {
+  display: none;
+}
 .right {
   margin-left: auto;
   gap: 8px;
@@ -245,8 +248,13 @@ body.dragging #drop {
   gap: 14px 10px;
   padding: 17px 14px;
 }
+.thumbWrap {
+  position: relative;
+  min-width: 0;
+}
 .thumb {
   display: block;
+  width: 100%;
   min-width: 0;
   text-align: left;
   background: none;
@@ -254,6 +262,39 @@ body.dragging #drop {
   padding: 0;
   overflow: hidden;
   font-weight: 480;
+}
+.assetDel {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #ffffff30;
+  background: #101114d6;
+  color: #e4e5eb;
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0;
+  z-index: 2;
+}
+.thumbWrap:hover .assetDel,
+.thumbWrap:focus-within .assetDel {
+  opacity: 1;
+}
+.assetDel:hover {
+  background: #4e231c;
+  border-color: var(--hot);
+  color: #fff;
+}
+.beatTools {
+  margin-bottom: 10px;
+}
+.beatTools button {
+  font-size: 12px;
+  padding: 7px 6px;
 }
 .thumb > span {
   display: block;
@@ -556,17 +597,31 @@ label output {
 }
 #clips button.chosen:before,
 #clips button.chosen:after {
-  content: '';
-  width: 3px;
-  background: var(--hot);
-  height: 100%;
+  display: none;
+}
+#clips button .trim {
+  display: none;
   position: absolute;
   top: 0;
-  left: 0;
+  bottom: 0;
+  width: 11px;
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 2;
 }
-#clips button.chosen:after {
-  left: auto;
+#clips button.chosen .trim {
+  display: block;
+}
+#clips button .trim-in {
+  left: 0;
+  background: linear-gradient(90deg, var(--hot) 0 4px, transparent 4px);
+}
+#clips button .trim-out {
   right: 0;
+  background: linear-gradient(270deg, var(--hot) 0 4px, transparent 4px);
+}
+#clips button .trim:hover {
+  background-color: rgba(255, 134, 87, 0.28);
 }
 #clips button span {
   position: absolute;
@@ -1774,18 +1829,27 @@ body.preview-expanded { overflow: hidden; }
   :root { --stripe: 66px; --track: 46px; }
   html,body { width: 100%; max-width: 100%; overflow-x: clip; }
   body { height: auto; min-height: 100dvh; overflow-y: auto; padding-bottom: env(safe-area-inset-bottom, 0px); }
-  header { padding: max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 8px max(9px,env(safe-area-inset-left)); gap: 6px; height: auto; }
-  header .brand { padding-right: 7px; margin: 0; gap: 2px; font-size: 17px; }
+  header { padding: max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 8px max(9px,env(safe-area-inset-left)); gap: 6px; height: auto; flex-wrap: wrap; }
+  header .brand { padding-right: 6px; margin: 0; gap: 2px; font-size: 17px; order: 1; }
   .brand i { width: 28px; height: 28px; margin-left: 0; }
-  header .project { flex: 1 1 88px; min-width: 65px; }
+  header .project { flex: 1 1 88px; min-width: 65px; order: 2; }
   #name { font-size: 16px; width: 100%; min-height: 30px; }
   #saved { font-size: 10px; }
-  header .right { width: 100%; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); overflow: visible; gap: 5px; }
+  #mobileToolsBtn { display: inline-flex; order: 3; padding: 6px 10px; font-size: 13px; border: 1px solid var(--line); }
+  header > #export { order: 4; padding: 6px 12px; font-size: 13px; }
+  header > #export svg { display: none; }
+  header #desk,
+  header #projects,
+  header .right { display: none; }
+  header.tools-open #desk,
+  header.tools-open #projects { display: inline-flex; order: 5; flex: 1 1 42%; justify-content: center; border: 1px solid var(--line); font-size: 12px; padding: 6px; }
+  header.tools-open #projects span { display: inline; }
+  header.tools-open .right { display: grid; order: 6; width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); overflow: visible; gap: 5px; }
   header .right button { min-width: 0; padding: 5px 4px; font-size: 12px; white-space: normal; text-align: center; line-height: 1.15; }
   header .right #direct { margin-right: 0; }
-  header #links span, header #projects span { display: inline; }
-  header #projects { padding-inline: 5px; gap: 4px; font-size: 12px; }
+  header #links span { display: inline; }
   header .right button svg { display: none; }
+  .assetDel { opacity: 1; width: 28px; height: 28px; }
   main { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto auto; gap: 7px; padding: 6px; width: 100%; }
   .viewer { grid-row: 1; grid-column: 1; height: auto; min-height: 0; }
   .viewer .line { padding: 6px 9px; min-height: 44px; }

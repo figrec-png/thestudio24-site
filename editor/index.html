@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Studio 24 · Free Browser Video Editor">
   <meta name="twitter:description" content="Cut video to the beat and export 1080p in your browser. Free, local-first, no signup required.">
   <meta name="twitter:image" content="https://thestudio24.com/og-card.jpg">
-  <link rel="stylesheet" href="editor.css?v=rel2">
+  <link rel="stylesheet" href="editor.css?v=rel3">
 </head>
 <body><noscript><p style="padding:24px;font-family:system-ui,sans-serif;color:#fff;background:#121316">Studio 24 runs locally in your browser and requires JavaScript. Enable JavaScript or return to <a href="/" style="color:#ff8657">thestudio24.com</a>.</p></noscript>
     <header>
@@ -47,14 +47,23 @@
       >
         <span>Projects</span>
       </button>
-      <div class="right">
+      <button
+        id="mobileToolsBtn"
+        type="button"
+        class="ghost"
+        aria-expanded="false"
+        aria-controls="headerTools"
+      >
+        Tools ▾
+      </button>
+      <div class="right" id="headerTools">
         <button id="openMaker" data-icon="video">Music video</button
         ><button id="direct">AI Director</button
         ><button id="links" title="Connections" aria-label="Connections">
           <span>Connections</span>
         </button>
-        <button id="export" class="primary" data-icon="export">Export</button>
       </div>
+      <button id="export" class="primary" data-icon="export">Export</button>
     </header>
     <main id="workspace" data-mobile-pane="media" inert>
       <aside class="bin panel">
@@ -203,6 +212,12 @@
                     <option>16</option>
                   </select></label
                 >
+              </div>
+              <div class="pair beatTools">
+                <button id="tapTempo" type="button" class="ghost">Tap tempo</button>
+                <button id="markBeat1" type="button" class="ghost" title="Align beat 1 to the playhead">
+                  Beat 1 here
+                </button>
               </div>
               <button id="sync" data-icon="pulse">Cut to beat</button>
               <p class="hint" id="musicInfo"></p>
@@ -381,5 +396,5 @@
       ><button id="cancel" hidden>Cancel</button> <a id="download" hidden>Save again</a>
     </dialog>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="editor.mjs?v=rel2"></script></body>
+    <script type="module" src="editor.mjs?v=rel3"></script></body>
 </html>
