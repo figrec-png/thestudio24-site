@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <title>Studio 24 · Video editing in your browser</title>
+    <meta
+      name="description"
+      content="Edit video to the beat, add titles and export in 1080p. Watch the Studio 24 demo reel."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/home.css" />
+    <script type="module" src="/home.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <div class="film" aria-hidden="true">
+          <video muted playsinline preload="auto" src="/reel/0.mp4"></video>
+          <video muted playsinline preload="metadata" src="/reel/1.mp4"></video>
+          <video muted playsinline preload="metadata" src="/reel/2.mp4"></video>
+          <video muted playsinline preload="metadata" src="/reel/3.mp4"></video>
+        </div>
+        <header>
+          <a class="brand" href="/" aria-label="Studio 24 home"
+            ><img width="44" height="44" src="/mark.svg" alt="" />Studio<span>24</span></a
+          >
+          <nav>Private preview</nav>
+        </header>
+        <div class="copy">
+          <div class="eyebrow"><i></i> Invite only <b>/</b> Video editor</div>
+          <h1>Make every<br />cut <em>count.</em></h1>
+          <p>
+            Cut footage to the beat. Add titles. Export in 1080p. All in your browser, with your media on
+            your device.
+          </p>
+          <button class="cta" id="request">Play demo reel <span>▶</span></button>
+        </div>
+        <div class="deck" aria-label="Studio 24 demo reel">
+          <div class="transport">
+            <button id="play" aria-label="Play demo reel"><span></span></button>
+            <strong>Afterglow</strong><span class="sub">Demo reel</span>
+            <div class="clock"><output id="tc">00:00:00</output> <b>/</b> 00:16:00</div>
+          </div>
+          <div id="rail">
+            <div id="frames"></div>
+            <div id="needle"></div>
+            <input
+              type="range"
+              aria-label="Scrub through the demo reel"
+              min="0"
+              max="383"
+              step="1"
+              value="0"
+              id="scrub"
+            />
+          </div>
+        </div>
+      </section>
+      <section class="features" aria-label="Editor features">
+        <article>
+          <span>01 / EDIT</span>
+          <h2>Find the beat.</h2>
+          <p>
+            Drop in a track and time your cuts to the music. Trim, split and rearrange shots on a 24 fps
+            timeline.
+          </p>
+        </article>
+        <article>
+          <span>02 / EXPERIMENT</span>
+          <h2>Keep the first cut.</h2>
+          <p>
+            Try a vertical edit, change the grade or add a title. Restore a previous version as a
+            separate project.
+          </p>
+        </article>
+        <article>
+          <span>03 / EXPORT</span>
+          <h2>Take it with you.</h2>
+          <p>
+            Export a finished video in 720p or 1080p. Save an editable project with your original media
+            included.
+          </p>
+        </article>
+      </section>
+      <footer>
+        <span>Studio 24</span><span id="environment">Membership by invitation</span
+        ><button id="again">Play demo reel ↗</button>
+      </footer>
+    </main>
+    </body></html>
