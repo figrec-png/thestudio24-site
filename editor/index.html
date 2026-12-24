@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Studio 24 · Free Browser Video Editor">
   <meta name="twitter:description" content="Cut video to the beat and export 1080p in your browser. Free, local-first, no signup required.">
   <meta name="twitter:image" content="https://thestudio24.com/og-card.jpg">
-  <link rel="stylesheet" href="editor.c2843587.css">
+  <link rel="stylesheet" href="editor.95dac93b.css">
 </head>
 <body><noscript><p style="padding:24px;font-family:system-ui,sans-serif;color:#fff;background:#121316">Studio 24 runs locally in your browser and requires JavaScript. Enable JavaScript or return to <a href="/" style="color:#ff8657">thestudio24.com</a>.</p></noscript>
     <header>
@@ -202,7 +202,7 @@
                 ><input type="range" min="0" max="100" id="volume"
               /></label>
               <div class="pair">
-                <label>Tempo · BPM<input id="bpm" type="number" min="40" max="240" /></label>
+                <label>Tempo · BPM<input id="bpm" type="number" min="40" max="240" step="0.1" /></label>
                 <label
                   >Beats / cut<select id="beats">
                     <option>1</option>
@@ -213,9 +213,15 @@
                   </select></label
                 >
               </div>
+              <div class="tempoMult" aria-label="Tempo multipliers">
+                <button type="button" class="ghost" data-mult="0.5" title="Half tempo (½×)">½×</button>
+                <button type="button" class="ghost" data-mult="0.6666667" title="Two-thirds tempo (⅔×)">⅔×</button>
+                <button type="button" class="ghost" data-mult="1.5" title="One-and-a-half tempo (1.5×)">1.5×</button>
+                <button type="button" class="ghost" data-mult="2" title="Double tempo (2×)">2×</button>
+              </div>
               <div class="pair beatTools">
                 <button id="tapTempo" type="button" class="ghost">Tap tempo</button>
-                <button id="markBeat1" type="button" class="ghost" title="Align beat 1 to the playhead">
+                <button id="markBeat1" type="button" class="ghost" title="Align bar 1 downbeat to the playhead">
                   Beat 1 here
                 </button>
               </div>
@@ -396,5 +402,5 @@
       ><button id="cancel" hidden>Cancel</button> <a id="download" hidden>Save again</a>
     </dialog>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="editor.81184bde.mjs"></script></body>
+    <script type="module" src="editor.a3a45613.mjs"></script></body>
 </html>
