@@ -70,4 +70,26 @@ document.addEventListener('visibilitychange', () => {
 });
 seek(0);
 
-el('request').onclick=el('again').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'}); seek(0);play(true);};
+const watch = el('watch');
+const demo = () => {
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (playing) play(false);
+  else { seek(0); play(true); }
+};
+watch.onclick = demo;
+for (const v of video) {
+  v.addEventListener('playing', () => { watch.textContent = 'Pause demo Ⅱ'; });
+  v.addEventListener('pause', () => { if(!playing)watch.textContent = 'Watch demo ▶'; });
+}
+for (const id of ['request','again']) {
+  const button = el(id);
+  if (location.protocol === 'https:') {
+    const link=document.createElement('a');
+    link.id=id;
+    link.className=button.className;
+    link.href='https://docs.google.com/forms/d/e/1FAIpQLSdgdHWszZNxS0ZYqh53ENtwLiSZ64dax0iHFY9lQsHsKyh5DQ/viewform';
+    link.rel='noopener noreferrer';
+    link.innerHTML='Request access <span aria-hidden="true">↗</span>';
+    button.replaceWith(link);
+  } else button.onclick = demo;
+}

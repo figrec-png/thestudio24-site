@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a0a0b" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href="https://thestudio24.com/" />
     <title>Studio 24 · Video editing in your browser</title>
     <meta
       name="description"
@@ -11,7 +13,7 @@
     />
     <link rel="icon" href="/mark.svg" />
     <link rel="stylesheet" href="/home.css" />
-    <script type="module" src="/home.mjs"></script>
+    <script type="module" src="/home.mjs?v=requests1"></script>
   </head>
   <body>
     <main>
@@ -26,10 +28,10 @@
           <a class="brand" href="/" aria-label="Studio 24 home"
             ><img width="44" height="44" src="/mark.svg" alt="" />Studio<span>24</span></a
           >
-          <nav>Private preview</nav>
+          <nav><button id="watch">Watch demo <span aria-hidden="true">▶</span></button></nav>
         </header>
         <div class="copy">
-          <div class="eyebrow"><i></i> Invite only <b>/</b> Video editor</div>
+          <div class="eyebrow"><i></i> Free by invitation <b>/</b> Video editor</div>
           <h1>Make every<br />cut <em>count.</em></h1>
           <p>
             Cut footage to the beat. Add titles. Export in 1080p. All in your browser, with your media on
@@ -85,7 +87,7 @@
         </article>
       </section>
       <footer>
-        <span>Studio 24</span><span id="environment">Membership by invitation</span
+        <span>Studio 24</span><span id="environment">Free membership · Requests reviewed individually</span
         ><button id="again">Play demo reel ↗</button>
       </footer>
     </main>
