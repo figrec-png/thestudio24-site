@@ -23,7 +23,7 @@
       content="Local-first video editing: your videos stay in your browser. Learn how optional AI tools, RunPod, and email updates work."
     />
     <meta property="og:image" content="https://thestudio24.com/og-card.jpg" />
-    <link rel="stylesheet" href="/docs.css?v=rel2" />
+    <link rel="stylesheet" href="/docs.css?v=f18b9d1e" />
   </head>
   <body>
     <header>
@@ -74,9 +74,10 @@
       <ul>
         <li>The key is kept only in tab memory and cleared when you disconnect or reload.</li>
         <li>
-          Requests are forwarded through Studio 24’s Google Apps Script relay exclusively to the
-          fixed HTTPS API endpoint of the provider you selected. The relay does not store keys,
-          prompts, or responses.
+          Requests are sent directly from your browser over HTTPS only to the API endpoint of the
+          provider you chose (<code>api.openai.com</code>, <code>api.anthropic.com</code>,
+          <code>generativelanguage.googleapis.com</code>, or <code>api.runpod.io</code>). Studio 24
+          never stores, logs, or proxies your API keys, prompts, or responses.
         </li>
         <li>
           If you prefer that keys stay strictly on your own machine, pair the optional local
