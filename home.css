@@ -139,19 +139,19 @@ nav {
   font-size: 14px;
   font-weight: 550;
 }
-#login {
+#updates {
   padding: 12px 18px;
   border-radius: 100px;
   border: 1px solid #ffffff60;
   background: #13101555;
   backdrop-filter: blur(12px);
 }
-#login:hover {
+#updates:hover {
   background: #0c0c0ebb;
   color: white;
   border-color: #ffb291;
 }
-#login span {
+#updates span {
   margin-left: 10px;
   color: var(--hot);
   font-size: 16px;
@@ -520,10 +520,10 @@ form .cta {
     gap: 12px;
     font-size: 12px;
   }
-  #login {
+  #updates {
     padding: 9px 12px;
   }
-  #login span {
+  #updates span {
     font-size: 13px;
     margin-left: 4px;
   }
@@ -686,12 +686,21 @@ dialog:has(#people:not([hidden])) {
 
 .launchActions {display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(22px,3.2vh,34px)}
 .launchActions .cta {margin:0}
-#memberTools {font-size:15px;font-weight:600;color:#f9e9de;text-decoration:none;padding:12px 0}
-#memberTools span {color:var(--hot);margin-left:4px}
-#memberTools:hover {color:var(--hot)}
+#tools {font-size:15px;font-weight:600;color:#f9e9de;text-decoration:none;padding:12px 0}
+#tools span {color:var(--hot);margin-left:4px}
+#tools:hover {color:var(--hot)}
 @media(max-width:620px) {
   #watch {display:none}
   .launchActions {gap:4px;justify-content:center;margin-top:18px}
-  #memberTools {font-size:14px}
+  #tools {font-size:14px}
   header nav {gap:10px}
 }
+
+#previous {border-top:1px solid #fff2;padding-top:18px;margin:18px 0}
+#previous summary{cursor:pointer;font-size:14px;font-weight:550}
+#previous p{font-size:13px;color:#bcbcc2}
+#personal{font-size:14px;color:var(--hot);display:inline-block;margin:10px 12px 10px 0}
+#start{margin-top:18px}
+#requestRows:empty{display:none}
+#updates{min-height:42px}
+@media(max-width:460px){header nav{gap:6px}#updates{padding:8px 11px}#updates span{display:none}}

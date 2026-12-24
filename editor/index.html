@@ -1,24 +1,20 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#121316" />
-    <title>Studio 24 · Free browser video editor</title>
-    <meta name="description" content="Edit videos, cut to the beat, add titles and export with Studio 24. Your projects and media stay in your browser. No sign-in required." />
-    <link rel="canonical" href="https://thestudio24.com/editor/" />
-    <meta name="referrer" content="no-referrer" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; script-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'" />
-    <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="editor.css" />
-    <link rel="stylesheet" href="hub.css" />
-    <link rel="stylesheet" href="maker.css" />
-    <link rel="stylesheet" href="projects.css" />
-    <link rel="stylesheet" href="mobile.css?v=2" />
-  </head>
-  <body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121316">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'">
+  <title>Studio 24 · Video editor</title>
+  <meta name="description" content="Free browser video editor with storyboards, AI Director and RunPod. Use your own provider keys. No Studio 24 account required.">
+  <link rel="canonical" href="https://thestudio24.com/editor/">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="editor.css?v=open5">
+</head>
+<body>
     <header>
-      <a class="brand" href="/" aria-label="Studio 24 home"><i></i>Studio <strong>24</strong></a>
+      <a class="brand" href="/" aria-label="Studio 24 home" title="Studio 24 home"><i></i>Studio <strong>24</strong></a>
       <button id="desk" class="ghost" hidden>Storyboard</button>
       <div class="project">
         <input id="name" aria-label="Project name" maxlength="80" value="Afterglow" /><span
@@ -334,8 +330,11 @@
           <button id="archive" data-icon="export">Save project with media</button>
           <button id="demo" class="ghost" data-icon="video">Open Afterglow demo</button>
         </div>
+        <section id="driveStatus" hidden>
+          <b>SB-XTM5</b><span role="status"></span><button id="backUpNow">Back up now</button>
+        </section>
         <small>Edits stay in this browser. Save project with media downloads a .studio24 backup of
-          <strong id="backupName"></strong>.</small>
+          <strong id="backupName"></strong>. <a class="accountLink" href="/">Studio 24 home</a></small>
       </div>
     </dialog>
     <dialog id="output">
@@ -356,6 +355,5 @@
       ><button id="cancel" hidden>Cancel</button> <a id="download" hidden>Save again</a>
     </dialog>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="editor.mjs?v=studio4"></script>
-  </body>
+    <script type="module" src="editor.mjs?v=open5"></script></body>
 </html>
