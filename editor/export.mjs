@@ -16,6 +16,8 @@ import {
   canEncodeAudio,
 } from '../lib/mediabunny.min.mjs';
 export async function encode(project, assets, music, size, signal, progress) {
+  if (typeof VideoEncoder === 'undefined' || typeof VideoDecoder === 'undefined')
+    throw Error('This browser cannot export video. Update your browser or save the editable project and export on a supported desktop browser.');
   const frames = lengthOf(project.clips);
   if (!frames) throw Error('Add a clip first.');
   const canvas = document.createElement('canvas');
@@ -28,7 +30,7 @@ export async function encode(project, assets, music, size, signal, progress) {
       (await canEncodeAudio(a, { numberOfChannels: 2, sampleRate: 48000, bitrate: 192000 })));
   const mp4 = await supports('avc', 'aac');
   if (!mp4 && !(await supports('vp9', 'opus')))
-    throw Error('This browser cannot encode the selected format. Try Chrome on desktop.');
+    throw Error('This browser cannot encode the selected format. Try 720p or export in a supported desktop browser.');
   const ext = mp4 ? 'mp4' : 'webm';
   const out = new Output({
     target: new BufferTarget(),

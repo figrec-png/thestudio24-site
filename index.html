@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0a0b" />
     <link rel="canonical" href="https://thestudio24.com/"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'"><title>Studio 24 · Video editing in your browser</title>
     <meta
@@ -10,17 +10,17 @@
       content="Edit video to the beat, add titles and export in 1080p. Free to use without an account."
     />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/home.css?v=public1" />
-    <script type="module" src="/home.mjs?v=public1"></script>
+    <link rel="stylesheet" href="/home.css?v=mobile2" />
+    <script type="module" src="/home.mjs?v=mobile2"></script>
   </head>
   <body>
     <main>
       <section class="hero">
         <div class="film" aria-hidden="true">
-          <video muted playsinline preload="auto" src="/reel/0.mp4"></video>
-          <video muted playsinline preload="metadata" src="/reel/1.mp4"></video>
-          <video muted playsinline preload="metadata" src="/reel/2.mp4"></video>
-          <video muted playsinline preload="metadata" src="/reel/3.mp4"></video>
+          <video muted playsinline preload="none" poster="/reel/0.jpg" data-src="/reel/0.mp4"></video>
+          <video muted playsinline preload="none" poster="/reel/1.jpg" data-src="/reel/1.mp4"></video>
+          <video muted playsinline preload="none" poster="/reel/2.jpg" data-src="/reel/2.mp4"></video>
+          <video muted playsinline preload="none" poster="/reel/3.jpg" data-src="/reel/3.mp4"></video>
         </div>
         <header>
           <a class="brand" href="/" aria-label="Studio 24 home"
@@ -39,7 +39,7 @@
             Cut footage to the beat. Add titles. Export in 1080p. All in your browser, with your media on
             your device.
           </p>
-          <a class="cta" id="request" href="/editor/">Open editor <span>↗</span></a>
+          <a class="cta" id="request" href="/editor/">Open editor <span aria-hidden="true">›</span></a>
         </div>
         <div class="deck" aria-label="Studio 24 demo reel">
           <div class="transport">
@@ -90,7 +90,7 @@
       </section>
       <footer>
         <span>Studio 24</span><span id="environment">Free · No signup required</span
-        ><a id="again" href="/editor/">Open editor ↗</a>
+        ><a id="again" href="/editor/">Open editor ›</a>
       </footer>
     </main>
     <dialog id="modal" aria-labelledby="title">

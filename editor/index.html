@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#121316" />
     <title>Studio 24 · Free browser video editor</title>
     <meta name="description" content="Edit videos, cut to the beat, add titles and export with Studio 24. Your projects and media stay in your browser. No sign-in required." />
@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="hub.css" />
     <link rel="stylesheet" href="maker.css" />
     <link rel="stylesheet" href="projects.css" />
+    <link rel="stylesheet" href="mobile.css?v=2" />
   </head>
   <body>
     <header>
@@ -45,7 +46,7 @@
         <button id="export" class="primary" data-icon="export">Export</button>
       </div>
     </header>
-    <main id="workspace" inert>
+    <main id="workspace" data-mobile-pane="media" inert>
       <aside class="bin panel">
         <div class="line">
           <h2>Media</h2>
@@ -65,6 +66,7 @@
           <button class="ghost" data-icon="music" id="song">Add soundtrack</button>
           <input type="file" id="audioFile" accept="audio/*" hidden />
           <button id="fresh" class="ghost" data-icon="plus">New project</button>
+          <button id="quickDemo" class="ghost" data-icon="video" hidden>Open demo (17 MB)</button>
           <div class="hint" id="dropHint">Drop video, photos or music here</div>
         </div>
       </aside>
@@ -89,6 +91,7 @@
         <div id="screen">
           <canvas id="monitor" width="1280" height="720" aria-label="Video preview"></canvas
           ><button id="empty" data-icon="plus" hidden>Add a clip or photo</button>
+          <button id="exitPreview" hidden aria-label="Exit expanded preview">Close preview ✕</button>
         </div>
         <div class="transport">
           <output id="current">00:00:00</output>
@@ -255,6 +258,10 @@
             ></button>
           </div>
         </div>
+        <div class="mobileMove" aria-label="Reorder selected clip">
+          <button id="moveEarlier" type="button" class="ghost">← Move earlier</button>
+          <button id="moveLater" type="button" class="ghost">Move later →</button>
+        </div>
         <div class="tracks">
           <div class="rails"><span data-icon="video"></span><span data-icon="music"></span></div>
           <div id="scroll">
@@ -269,6 +276,11 @@
           </div>
         </div>
       </section>
+      <nav class="mobileTabs" aria-label="Editor tools">
+        <button type="button" data-pane="media" aria-pressed="true">Media</button>
+        <button type="button" data-pane="clip" aria-pressed="false">Clip settings</button>
+        <button type="button" data-pane="music" aria-pressed="false">Music</button>
+      </nav>
     </main>
     <dialog id="projectDialog" aria-labelledby="projectsTitle">
       <div class="projectTop">
@@ -344,6 +356,6 @@
       ><button id="cancel" hidden>Cancel</button> <a id="download" hidden>Save again</a>
     </dialog>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="editor.mjs"></script>
+    <script type="module" src="editor.mjs?v=mobile2"></script>
   </body>
 </html>

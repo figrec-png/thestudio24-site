@@ -78,91 +78,81 @@ async function startEditor() {
 if (location.protocol!=='https:' && location.hostname!=='127.0.0.1'){location.replace('https://thestudio24.com/');} else if (location.search==='?editor') {location.replace('/editor/');} else if (location.search==='?member-editor') {await startEditor();} else {
 const el = (id) => document.getElementById(id);
 const video = [...document.querySelectorAll('.film video')];
-let scene = 0,
-  playing = false,
-  animation;
+let scene = 0, playing = false, animation, cursor = 0, generation = 0;
 const frames = video.map((v, i) => {
   v.muted = true;
-  const cell = document.createElement('div'),
-    canvas = document.createElement('canvas');
-  cell.append(canvas);
+  const cell = document.createElement('div'), img = document.createElement('img');
+  img.src = v.poster; img.alt = ''; img.decoding = 'async';
+  cell.append(img);
   el('frames').append(cell);
-  const draw = () => {
-    if (v.readyState < 2) return;
-    const count = innerWidth <= 620 ? 1 : innerWidth < 1024 ? 2 : 3;
-    canvas.width = count * 224;
-    canvas.height = 126;
-    for (let k = 0; k < count; k++) canvas.getContext('2d').drawImage(v, 224 * k, 0, 224, 126);
-  };
-  v.addEventListener('loadeddata', draw);
-  v.preload = 'auto';
-  draw();
-  window.addEventListener('resize', draw);
+  v.addEventListener('loadedmetadata', () => {
+    if (i === scene) v.currentTime = (cursor % 96) / 24;
+  });
   v.addEventListener('ended', () => {
-    if (playing && i === scene) seek(((scene + 1) % 4) * 96);
+    if (playing && i === scene) seek(((scene + 1) % 4) * 96, true);
+  });
+  v.addEventListener('error', () => {
+    if (i === scene) play(false);
   });
   return cell;
 });
+function ensureVideo(v) {
+  if (!v.getAttribute('src')) v.src = v.dataset.src;
+}
 function paint(f) {
+  cursor = Math.max(0, Math.min(383, f));
   const pad = (n) => String(n).padStart(2, '0');
-  el('tc').textContent = '00:' + pad(Math.floor(f / 24)) + ':' + pad(f % 24);
-  el('needle').style.left = (f / 384) * 100 + '%';
-  el('scrub').value = f;
+  el('tc').textContent = '00:' + pad(Math.floor(cursor / 24)) + ':' + pad(cursor % 24);
+  el('needle').style.left = (cursor / 384) * 100 + '%';
+  el('scrub').value = cursor;
 }
 function tick() {
   const v = video[scene];
-  paint(scene * 96 + Math.min(95, Math.floor(v.currentTime * 24)));
+  if (v.readyState >= 2 && playing) paint(scene * 96 + Math.min(95, Math.floor(v.currentTime * 24)));
   if (playing) animation = requestAnimationFrame(tick);
 }
 function play(on) {
+  const id = ++generation;
   playing = on;
   cancelAnimationFrame(animation);
   el('play').classList.toggle('playing', on);
   el('play').setAttribute('aria-label', on ? 'Pause demo reel' : 'Play demo reel');
+  el('watch').textContent = on ? 'Pause demo Ⅱ' : 'Watch demo ▶';
   const current = video[scene];
-  if (on)
+  if (on) {
+    ensureVideo(current);
     current.play().catch(() => {
-      if (current === video[scene]) play(false);
+      if (id === generation) play(false);
     });
-  else current.pause();
-  tick();
+    tick();
+  } else current.pause();
 }
-function seek(f) {
+function seek(f, load = false) {
   video[scene].pause();
   scene = Math.floor(f / 96);
   video.forEach((v, i) => {
     v.classList.toggle('current', i === scene);
     frames[i].classList.toggle('active', i === scene);
   });
-  video[scene].currentTime = (f % 96) / 24;
   paint(f);
+  const current = video[scene];
+  if (load || playing) ensureVideo(current);
+  if (current.readyState >= 1) current.currentTime = (cursor % 96) / 24;
   if (playing) play(true);
 }
 el('play').onclick = () => play(!playing);
 el('scrub').oninput = (e) => {
   if (playing) play(false);
-  seek(Number(e.target.value));
+  seek(Number(e.target.value), true);
 };
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) play(false);
 });
 seek(0);
-const watch = el('watch');
-watch.onclick = () => {
+el('watch').onclick = () => {
   if (playing) play(false);
-  else {
-    seek(0);
-    play(true);
-  }
+  else { seek(0); play(true); }
 };
-for (const v of video) {
-  v.addEventListener('playing', () => {
-    watch.textContent = 'Pause demo Ⅱ';
-  });
-  v.addEventListener('pause', () => {
-    if (!playing) watch.textContent = 'Watch demo ▶';
-  });
-}
 
 const modal = el('modal'),
   form = el('access'),
