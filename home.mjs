@@ -206,10 +206,8 @@ function view(next) {
         : 'Thanks for your interest in Studio 24. Watch your inbox for an invitation if your request is approved.',
     ],
     manage: [
-      'Membership',
-      requestForm
-        ? 'Add an email from your private request sheet, then approve it to send an invitation.'
-        : 'Approve a request to send an invitation. Revoking access ends active sessions.',
+      'Requests',
+      'New signups appear automatically. Approve an address you recognize to send an invitation.',
     ],
   };
   const [heading, intro, label, fine] = messages[next];
@@ -281,82 +279,148 @@ form.onsubmit = async (e) => {
             : 'Send request';
   }
 };
-async function manage() {
+function manage() {
+  if (!me.admin || modal.open) return;
   view('manage');
-  const list = el('people');
-  list.replaceChildren();
-  if (me.admin && requestForm) {
-    const manual = document.createElement('form');
-    manual.className = 'addRequest';
-    const label = document.createElement('label'),
-      email = document.createElement('input'),
-      button = document.createElement('button');
-    label.textContent = 'Applicant email';
-    email.type = 'email';
-    email.required = true;
-    email.autocomplete = 'off';
-    email.placeholder = 'friend@example.com';
-    label.append(email);
-    button.textContent = 'Add for review';
-    button.type = 'submit';
-    manual.append(label, button);
-    manual.onsubmit = async (e) => {
-      e.preventDefault();
-      button.disabled = true;
-      try {
-        await api('request', { name: 'Email request', email: email.value.trim() });
-        await manage();
-      } catch (err) {
-        el('feedback').textContent = err.message;
-        button.disabled = false;
-      }
-    };
-    list.append(manual);
-  }
-  el('feedback').textContent = 'Loading membership…';
-  try {
-    const { people } = await api('people');
-    el('feedback').textContent = people.length
-      ? ''
-      : requestForm
-        ? 'No email addresses added for review yet.'
-        : 'No requests yet.';
-    for (const p of people.sort(
-      (a, b) => Number(b.state === 'pending') - Number(a.state === 'pending'),
-    )) {
+  const panel = el('people'),
+    status = el('requestStatus'),
+    rows = el('requestRows'),
+    refresh = el('refresh'),
+    manual = el('manual'),
+    feedback = el('feedback');
+  let previous = [],
+    readId = 0,
+    reading = false,
+    saving = false,
+    timer,
+    closed = false;
+  const active = () => !closed && modal.open && mode === 'manage';
+  rows.replaceChildren();
+  el('manualEntry').open = false;
+  status.textContent = 'Checking requests…';
+  refresh.disabled = false;
+  manual.reset();
+  manual.querySelector('button').disabled = false;
+
+  function render(people) {
+    const pending = people.filter(p => p.state === 'pending').length;
+    const count = pending ? pending + ' pending' : 'No pending requests';
+    if (status.textContent !== count) status.textContent = count;
+    people.sort((a, b) => Number(b.state === 'pending') - Number(a.state === 'pending')
+      || a.created - b.created || a.email.localeCompare(b.email));
+    if (JSON.stringify(people) === JSON.stringify(previous)) return;
+    previous = people;
+    rows.replaceChildren();
+    for (const p of people) {
       const row = document.createElement('section'),
-        name = document.createElement('strong'),
+        address = document.createElement('strong'),
         info = document.createElement('p');
-      name.textContent = p.name;
-      info.textContent = p.email + ' · ' + p.state;
-      row.append(name, info);
-      list.append(row);
+      address.textContent = p.email;
+      const name = p.name && p.name !== 'Email request' ? p.name + ' · ' : '';
+      info.textContent = name + p.state[0].toUpperCase() + p.state.slice(1);
+      row.append(address, info);
       function decision(text, state) {
         const button = document.createElement('button');
         button.textContent = text;
-        row.append(button);
-        button.onclick = async () => {
-          if (!confirm(text + ' for ' + p.email + '?')) return;
-          button.disabled = true;
-          try {
-            const result = await api('decision', { email: p.email, state });
-            await manage();
-            if (result.notice) el('feedback').textContent = result.notice;
-          } catch (err) {
-            el('feedback').textContent = err.message;
-            button.disabled = false;
-          }
+        if (state === 'approved') button.className = 'approve';
+        button.onclick = () => {
+          if (saving || !active()) return;
+          if ((state !== 'approved' || p.state !== 'pending') && !confirm(text + ' for ' + p.email + '?')) return;
+          const success = state === 'approved'
+            ? (me.preview ? 'Approved in preview. No email sent.' : 'Invitation sent to ' + p.email + '.')
+            : state === 'declined' ? 'Request declined.' : 'Access revoked.';
+          save('decision', { email: p.email, state }, success);
         };
+        row.append(button);
       }
       if (p.state === 'approved') decision('Revoke access', 'revoked');
       else {
         decision('Approve and email invitation', 'approved');
         if (p.state === 'pending') decision('Decline', 'declined');
       }
+      rows.append(row);
     }
-  } catch (err) {
-    el('feedback').textContent = err.message;
   }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (active() && !document.hidden) timer = setTimeout(check, 30000);
+  }
+  async function check() {
+    if (!active() || saving || reading || document.hidden) return;
+    clearTimeout(timer);
+    const id = ++readId;
+    reading = true;
+    refresh.disabled = true;
+    try {
+      const { people } = await api('people');
+      if (id === readId && active()) render(people);
+    } catch (err) {
+      if (!active() || id !== readId) return;
+      if (/sign in with an approved address|owner access required/i.test(err.message)) {
+        rows.replaceChildren();
+        location.replace('/?signin');
+        return;
+      }
+      status.textContent = 'Couldn’t refresh. Try again.';
+    } finally {
+      if (active() && id === readId) {
+        reading = false;
+        refresh.disabled = false;
+        schedule();
+      }
+    }
+  }
+  async function save(path, payload, success) {
+    if (saving || !active()) return;
+    // A list fetch started before this decision must never replace its result.
+    readId++;
+    reading = false;
+    saving = true;
+    clearTimeout(timer);
+    for (const button of panel.querySelectorAll('button')) button.disabled = true;
+    feedback.textContent = payload.state === 'approved' ? 'Approving and sending…' : 'Saving…';
+    try {
+      const result = await api(path, payload);
+      if (path === 'decision' && active()) {
+        render(previous.map(p => p.email === payload.email ? { ...p, state: payload.state } : p));
+      }
+      if (!active()) return;
+      feedback.textContent = result.notice || success;
+      manual.reset();
+      el('manualEntry').open = false;
+    } catch (err) {
+      if (active()) feedback.textContent = err.message;
+    } finally {
+      saving = false;
+      if (active()) {
+        for (const button of panel.querySelectorAll('button')) button.disabled = false;
+        check();
+      }
+    }
+  }
+  manual.onsubmit = (e) => {
+    e.preventDefault();
+    save('request', { name: 'Email request', email: manual.elements.applicant.value.trim() },
+      'List updated. Existing decisions stay in place.');
+  };
+  refresh.onclick = check;
+  function visibility() {
+    if (document.hidden) clearTimeout(timer);
+    else check();
+  }
+  document.addEventListener('visibilitychange', visibility);
+  modal.addEventListener('close', () => {
+    closed = true;
+    clearTimeout(timer);
+    document.removeEventListener('visibilitychange', visibility);
+    rows.replaceChildren();
+    previous = [];
+    manual.reset();
+    feedback.textContent = '';
+    refresh.onclick = manual.onsubmit = null;
+  }, { once: true });
+  check();
 }
 el('manage').onclick = manage;
 window.addEventListener('pageshow', (e) => {
@@ -372,7 +436,7 @@ try {
     el('watch').hidden = true;
     el('login').hidden = true;
     el('logout').hidden = false;
-    if (me.admin && location.search === '?requests') await manage();
+    if (me.admin && location.search === '?requests') manage();
   } else {
     if (requestForm) {
       for (const id of ['request', 'again']) {
@@ -386,7 +450,7 @@ try {
         button.replaceWith(link);
       }
     }
-    if (location.search === '?signin') view('login');
+    if (location.search === '?signin' || location.search === '?requests') view('login');
   }
 } catch {
   el('environment').textContent = 'Membership service temporarily unavailable';

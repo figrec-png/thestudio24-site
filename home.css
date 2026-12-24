@@ -599,16 +599,52 @@ form .cta {
 footer a {
   color: var(--hot);
 }
-#people .addRequest {
-  border-bottom: 1px solid #fff2;
-  padding-bottom: 16px;
+dialog:has(#people:not([hidden])) {
+  width: min(520px, 92vw);
 }
-#people .addRequest label {
+#feedback {
+  overflow-wrap: anywhere;
+}
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  margin-top: 14px;
+  border-block: 1px solid #fff2;
+  font-size: 14px;
+}
+#people #refresh {
+  margin: 0;
+  color: var(--hot);
+}
+#people .approve {
+  background: var(--hot);
+  border-color: transparent;
+  color: #151013;
+  font-weight: 650;
+}
+#people .approve:hover {
+  background: #ffa47e;
+}
+#requestRows p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+#manualEntry {
+  margin-top: 18px;
+  font-size: 14px;
+}
+#manualEntry summary {
+  color: #c7c6ce;
+  cursor: pointer;
+}
+#manual label {
   margin-bottom: 0;
 }
-#people .addRequest button {
+#manual button {
   color: var(--hot);
-  margin: 12px 0 0;
 }
 @media (max-width: 650px) {
   #watch {

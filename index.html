@@ -10,8 +10,8 @@
       content="Edit video to the beat, add titles and export in 1080p. Request an invitation to Studio 24."
     />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/home.css?v=members2" />
-    <script type="module" src="/home.mjs?v=members2"></script>
+    <link rel="stylesheet" href="/home.css?v=members3" />
+    <script type="module" src="/home.mjs?v=members3"></script>
   </head>
   <body>
     <main>
@@ -125,8 +125,22 @@
         <label hidden>Company<input name="company" tabindex="-1" autocomplete="off" /></label>
         <button class="cta" id="submit">Request access</button>
       </form>
-      <div id="people" hidden></div>
       <p id="feedback" role="status"></p>
+      <div id="people" hidden>
+        <div class="reviewHeader">
+          <strong id="requestStatus" role="status"></strong>
+          <button id="refresh" type="button">Refresh</button>
+        </div>
+        <div id="requestRows"></div>
+        <details id="manualEntry">
+          <summary>Add an email manually</summary>
+          <form id="manual" method="post">
+            <label>Applicant email<input type="email" name="applicant" maxlength="254"
+              placeholder="friend@example.com" autocomplete="off" required /></label>
+            <button type="submit">Add for review</button>
+          </form>
+        </details>
+      </div>
       <p id="fine"></p>
       <button id="switch" hidden></button>
     </dialog>
