@@ -139,19 +139,19 @@ nav {
   font-size: 14px;
   font-weight: 550;
 }
-#watch {
+#login {
   padding: 12px 18px;
   border-radius: 100px;
   border: 1px solid #ffffff60;
   background: #13101555;
   backdrop-filter: blur(12px);
 }
-#watch:hover {
+#login:hover {
   background: #0c0c0ebb;
   color: white;
   border-color: #ffb291;
 }
-#watch span {
+#login span {
   margin-left: 10px;
   color: var(--hot);
   font-size: 16px;
@@ -389,7 +389,7 @@ footer span:first-child {
 #environment {
   color: #aaa7ae;
 }
-footer button, footer a {
+footer button {
   color: var(--hot);
 }
 dialog {
@@ -520,10 +520,10 @@ form .cta {
     gap: 12px;
     font-size: 12px;
   }
-  #watch {
+  #login {
     padding: 9px 12px;
   }
-  #watch span {
+  #login span {
     font-size: 13px;
     margin-left: 4px;
   }
@@ -593,5 +593,25 @@ form .cta {
   }
   dialog h2 {
     font-size: 30px;
+  }
+}
+
+footer a {
+  color: var(--hot);
+}
+#people .addRequest {
+  border-bottom: 1px solid #fff2;
+  padding-bottom: 16px;
+}
+#people .addRequest label {
+  margin-bottom: 0;
+}
+#people .addRequest button {
+  color: var(--hot);
+  margin: 12px 0 0;
+}
+@media (max-width: 650px) {
+  #watch {
+    display: none;
   }
 }

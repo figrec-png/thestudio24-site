@@ -1,0 +1,5 @@
+Mediabunny v1.66.8 by Vanilagy and contributors.
+Unmodified distribution, Mozilla Public License 2.0 (MPL-2.0.txt).
+Source including the original TypeScript and build scripts:
+https://www.npmjs.com/package/mediabunny/v/1.66.8
+https://github.com/Vanilagy/mediabunny

@@ -4,16 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a0a0b" />
-    <meta name="referrer" content="no-referrer" />
-    <link rel="canonical" href="https://thestudio24.com/" />
-    <title>Studio 24 · Video editing in your browser</title>
+    <meta name="request-form" content="https://docs.google.com/forms/d/e/1FAIpQLSdgdHWszZNxS0ZYqh53ENtwLiSZ64dax0iHFY9lQsHsKyh5DQ/viewform"><link rel="canonical" href="https://thestudio24.com/"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'"><title>Studio 24 · Video editing in your browser</title>
     <meta
       name="description"
-      content="Edit video to the beat, add titles and export in 1080p. Watch the Studio 24 demo reel."
+      content="Edit video to the beat, add titles and export in 1080p. Request an invitation to Studio 24."
     />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/home.css" />
-    <script type="module" src="/home.mjs?v=requests1"></script>
+    <link rel="stylesheet" href="/home.css?v=members2" />
+    <script type="module" src="/home.mjs?v=members2"></script>
   </head>
   <body>
     <main>
@@ -28,7 +26,11 @@
           <a class="brand" href="/" aria-label="Studio 24 home"
             ><img width="44" height="44" src="/mark.svg" alt="" />Studio<span>24</span></a
           >
-          <nav><button id="watch">Watch demo <span aria-hidden="true">▶</span></button></nav>
+          <nav>
+            <button id="watch">Watch demo ▶</button><button id="manage" hidden>Requests</button
+            ><button id="login">Member sign in <span>↗</span></button
+            ><button id="logout" hidden>Sign out</button>
+          </nav>
         </header>
         <div class="copy">
           <div class="eyebrow"><i></i> Free by invitation <b>/</b> Video editor</div>
@@ -37,7 +39,7 @@
             Cut footage to the beat. Add titles. Export in 1080p. All in your browser, with your media on
             your device.
           </p>
-          <button class="cta" id="request">Play demo reel <span>▶</span></button>
+          <button class="cta" id="request">Request access <span>↗</span></button>
         </div>
         <div class="deck" aria-label="Studio 24 demo reel">
           <div class="transport">
@@ -87,8 +89,46 @@
         </article>
       </section>
       <footer>
-        <span>Studio 24</span><span id="environment">Free membership · Requests reviewed individually</span
-        ><button id="again">Play demo reel ↗</button>
+        <span>Studio 24</span><span id="environment">Membership by invitation</span
+        ><button id="again">Request access ↗</button>
       </footer>
     </main>
-    </body></html>
+    <dialog id="modal" aria-labelledby="title">
+      <button id="dismiss" aria-label="Close">×</button>
+      <div class="eyebrow"><i></i> Studio 24</div>
+      <h2 id="title"></h2>
+      <p id="intro"></p>
+      <form id="access" method="post">
+        <label id="nameField"
+          >Name<input name="name" autocomplete="name" maxlength="70" required placeholder="Your name"
+        /></label>
+        <label id="emailField"
+          >Email address<input
+            name="email"
+            type="email"
+            maxlength="254"
+            autocomplete="email"
+            required
+            placeholder="you@example.com"
+        /></label>
+        <label id="codeField" hidden
+          >Sign-in code<input
+            name="code"
+            inputmode="numeric"
+            pattern="[0-9]{8}"
+            autocomplete="one-time-code"
+            maxlength="8"
+            required
+            placeholder="8 digits"
+            disabled
+        /></label>
+        <label hidden>Company<input name="company" tabindex="-1" autocomplete="off" /></label>
+        <button class="cta" id="submit">Request access</button>
+      </form>
+      <div id="people" hidden></div>
+      <p id="feedback" role="status"></p>
+      <p id="fine"></p>
+      <button id="switch" hidden></button>
+    </dialog>
+  </body>
+</html>
