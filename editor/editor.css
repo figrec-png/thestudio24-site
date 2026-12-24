@@ -1041,6 +1041,59 @@ body.boardOpen {overflow:hidden}
 #studioHub .hubline {
   flex-wrap: wrap;
 }
+#studioHub [hidden] {
+  display: none !important;
+}
+#studioHub #chatChoices {
+  gap: 7px;
+  margin-bottom: 22px;
+}
+#studioHub #chatChoices button {
+  flex: 1;
+  color: #ffb996;
+  border-color: #754637;
+  background: #352620;
+}
+#studioHub #chatChoices button:hover {
+  background: #513329;
+}
+#studioHub h3 {
+  font-size: 16px;
+  border-top: 1px solid #393b40;
+  padding-top: 19px;
+  margin: 0;
+}
+#studioHub #chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 13px;
+  border-radius: 8px;
+  background: #ff895c;
+  color: #190e08;
+  font-weight: 600;
+}
+#studioHub #chat:hover {
+  background: #ff9f7a;
+}
+#studioHub #manual summary {
+  color: #ffb996;
+  font-weight: 600;
+}
+#studioHub #returnHelp {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+@media (max-width: 520px) {
+  #studioHub #chat {
+    min-height: 44px;
+    flex-grow: 1;
+  }
+  #studioHub #chatChoices button {
+    padding-inline: 5px;
+  }
+}
 #studioHub .providerMark {
   font: bold 18px Georgia;
   display: grid;
