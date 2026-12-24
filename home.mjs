@@ -56,8 +56,8 @@ async function startEditor() {
   copy.textContent = 'Checking administrator access.';
   document.querySelector('nav').hidden = true;
   document.querySelector('.deck').hidden = true;
-  document.querySelector('.features').hidden = true;
-  document.querySelector('footer').hidden = true;
+  for (const sec of document.querySelectorAll('.features, .showcase, .trust, .guides, footer'))
+    sec.hidden = true;
   const home = document.getElementById('request');
   home.textContent = 'Back home';
   home.href = '/';
@@ -76,8 +76,58 @@ async function startEditor() {
   }
 }
 
+// Lightweight 16-second 120 BPM procedural Afterglow score (synthesized only if Sound is toggled on).
+function synthScore(ctx) {
+  const sr = ctx.sampleRate || 44100;
+  const buffer = ctx.createBuffer(2, 16 * sr, sr);
+  const freq = (n) => 440 * Math.pow(2, (n - 69) / 12);
+  const chords = [
+    [38, 57, 60, 65, 69],
+    [34, 53, 57, 62, 65],
+    [41, 57, 60, 64, 69],
+    [36, 55, 60, 62, 67],
+  ];
+  const tau = 2 * Math.PI;
+  let seed = 324,
+    prev = 0;
+  for (let ch = 0; ch < 2; ch++) {
+    const data = buffer.getChannelData(ch);
+    for (let i = 0; i < data.length; i++) {
+      const t = i / sr,
+        bar = t % 4,
+        q = t % 0.5,
+        k = Math.floor(t / 4),
+        c = chords[k],
+        hat = t % 0.25;
+      const bass = freq(c[0]),
+        det = ch ? 1.002 : 0.998;
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const noise = seed / 2147483648 - 1;
+      let v = 0.5 * Math.sin(tau * (47 * q + 1.8 * (1 - Math.exp(-42 * q)))) * Math.exp(-12 * q);
+      v += 0.21 * Math.sin(tau * bass * bar * 0.5) * Math.min(1, bar * 8, (4 - bar) * 5, q * 9);
+      const fade = Math.min(1, bar * 1.8, (4 - bar) * 1.6);
+      for (let j = 1; j <= 4; j++) {
+        const p = tau * freq(c[j]) * bar;
+        v += 0.036 * (Math.sin(p) + 0.7 * Math.sin(det * p)) * fade * (0.52 + q);
+      }
+      const note = tau * freq(c[[1, 2, 4, 3, 2, 4, 3, 2][Math.floor(bar * 4) % 8]]) * hat * det;
+      v +=
+        0.146 *
+        (Math.sin(note) + 0.28 * Math.sin(note * 2)) *
+        Math.exp(-14 * hat) *
+        Math.min(hat * 140, 1) *
+        (ch === Math.floor(t * 4) % 2 ? 1 : 0.59);
+      v += (noise - prev) * Math.exp(-59 * hat) * (q >= 0.25 ? 0.048 : 0.018);
+      prev = noise;
+      if (t % 1 > 0.5) v += 0.102 * noise * Math.exp(-23 * q);
+      data[i] = v * Math.min(1, t * 240, (16 - t) * 1.8);
+    }
+  }
+  return buffer;
+}
+
 const params = new URLSearchParams(location.search);
-if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
+if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
   location.replace('https://thestudio24.com/');
 } else if (['editor', 'signin', 'member-editor'].some((name) => params.has(name))) {
   location.replace('/editor/');
@@ -90,7 +140,38 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
     playing = false,
     animation,
     cursor = 0,
-    generation = 0;
+    generation = 0,
+    soundOn = false,
+    audioCtx = null,
+    scoreBuf = null,
+    scoreSrc = null;
+
+  function stopScore() {
+    try {
+      scoreSrc?.stop();
+    } catch {}
+    scoreSrc = null;
+  }
+  async function startScoreAt(seconds) {
+    stopScore();
+    if (!soundOn || !playing) return;
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return;
+    audioCtx ??= new AudioCtor();
+    if (audioCtx.state === 'suspended') await audioCtx.resume().catch(() => {});
+    scoreBuf ??= synthScore(audioCtx);
+    if (!soundOn || !playing) return;
+    const src = audioCtx.createBufferSource();
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.72;
+    src.buffer = scoreBuf;
+    src.loop = true;
+    src.connect(gain);
+    gain.connect(audioCtx.destination);
+    src.start(0, Math.max(0, seconds % 16));
+    scoreSrc = src;
+  }
+
   const frames = video.map((v, i) => {
     v.muted = true;
     const cell = document.createElement('div'),
@@ -99,6 +180,11 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
     img.alt = '';
     img.decoding = 'async';
     cell.append(img);
+    if (v.dataset.label) {
+      const tag = document.createElement('em');
+      tag.textContent = v.dataset.label;
+      cell.append(tag);
+    }
     el('frames').append(cell);
     v.addEventListener('loadedmetadata', () => {
       if (i === scene) v.currentTime = (cursor % 96) / 24;
@@ -112,7 +198,13 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
     return cell;
   });
   function ensureVideo(v) {
-    if (!v.getAttribute('src')) v.src = v.dataset.src;
+    if (!v.getAttribute('src')) {
+      v.preload = 'auto';
+      v.src = v.dataset.src;
+    }
+  }
+  function preloadNext() {
+    ensureVideo(video[(scene + 1) % video.length]);
   }
   function paint(f) {
     cursor = Math.max(0, Math.min(383, f));
@@ -137,11 +229,16 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
     const current = video[scene];
     if (on) {
       ensureVideo(current);
+      preloadNext();
       current.play().catch(() => {
         if (id === generation) play(false);
       });
+      if (soundOn) startScoreAt(cursor / 24);
       tick();
-    } else current.pause();
+    } else {
+      current.pause();
+      stopScore();
+    }
   }
   function seek(f, load = false) {
     video[scene].pause();
@@ -152,11 +249,25 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
     });
     paint(f);
     const current = video[scene];
-    if (load || playing) ensureVideo(current);
+    if (load || playing) {
+      ensureVideo(current);
+      if (playing) preloadNext();
+    }
     if (current.readyState >= 1) current.currentTime = (cursor % 96) / 24;
     if (playing) play(true);
   }
   el('play').onclick = () => play(!playing);
+  el('soundToggle').onclick = () => {
+    soundOn = !soundOn;
+    el('soundToggle').setAttribute('aria-pressed', String(soundOn));
+    el('soundToggle').textContent = soundOn ? 'Sound on' : 'Sound off';
+    if (soundOn) {
+      if (!playing) play(true);
+      else startScoreAt(cursor / 24);
+    } else {
+      stopScore();
+    }
+  };
   el('scrub').oninput = (e) => {
     if (playing) play(false);
     seek(Number(e.target.value), true);
@@ -168,7 +279,7 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
   el('watch').onclick = () => {
     if (playing) play(false);
     else {
-      seek(0);
+      if (cursor >= 383) seek(0);
       play(true);
     }
   };
@@ -179,22 +290,22 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
   let mode = '',
     ownerEmail = '',
     serial = 0,
-    refreshTimer;
+    refreshTimer,
+    latestSubscribers = [];
   const adminPage = params.has('admin') || params.has('requests');
   function view(next) {
     ++serial;
     clearTimeout(refreshTimer);
     mode = next;
     play(false);
-    const login = next === 'login',
-      verify = next === 'verify',
+    const verify = next === 'verify',
       dashboard = next === 'dashboard';
     const messages = {
       subscribe: [
         'Email updates',
-        'Get occasional Studio 24 news and tips. Your email is optional. You can use every editor tool without signing up.',
+        'Get occasional Studio 24 release notes. Optional — every editor tool works without signing up.',
         'Subscribe',
-        'By subscribing, you agree to receive Studio 24 updates. We’ll use your email only for these messages.',
+        'By subscribing, you agree to receive Studio 24 release notes. We use your email only for these updates.',
       ],
       done: ['Thanks for signing up', 'You’re on the Studio 24 updates list.'],
       login: [
@@ -234,6 +345,7 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
     else el('dismiss').focus();
   }
   function clearPrivatePanel() {
+    latestSubscribers = [];
     el('requestRows').replaceChildren();
     el('oldRows').replaceChildren();
     el('previous').open = false;
@@ -269,6 +381,26 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
     }
   }
   el('logout').onclick = el('endSession').onclick = logout;
+  el('exportCsv').onclick = () => {
+    const csv = [
+      'email,created,source',
+      ...latestSubscribers.map(
+        (s) =>
+          '"' +
+          String(s.email || '').replaceAll('"', '""') +
+          '","' +
+          new Date(s.created).toISOString() +
+          '","' +
+          String(s.source || '').replaceAll('"', '""') +
+          '"',
+      ),
+    ].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'studio24-subscribers.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+  };
   form.onsubmit = async (event) => {
     event.preventDefault();
     const action = mode,
@@ -332,10 +464,12 @@ if (location.protocol !== 'https:' && location.hostname !== '127.0.0.1') {
     try {
       const { subscribers = [], people = [] } = await api('people');
       if (id !== serial) return;
+      latestSubscribers = subscribers.slice().sort((a, b) => b.created - a.created);
       rows('requestRows', subscribers);
       rows('oldRows', people, true);
       el('requestStatus').textContent =
         subscribers.length === 1 ? '1 signup' : subscribers.length + ' signups';
+      el('exportCsv').disabled = !subscribers.length;
       el('feedback').textContent = '';
     } catch (e) {
       if (id !== serial) return;

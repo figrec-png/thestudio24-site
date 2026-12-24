@@ -664,18 +664,30 @@ dialog > p {
 }
 #toast {
   position: fixed;
-  z-index: 5;
-  bottom: 28px;
+  z-index: 30;
+  top: 66px;
   background: #303239;
   border: 1px solid #4b4e56;
   border-radius: 10px;
-  box-shadow: 0 8px 22px #0005;
+  box-shadow: 0 8px 22px #0007;
   left: 50%;
   transform: translateX(-50%);
-  padding: 13px 18px;
+  padding: 11px 16px;
   max-width: 90vw;
   width: max-content;
-  line-height: 1.5;
+  line-height: 1.45;
+  pointer-events: none;
+}
+#ruler:focus-visible {
+  outline: 2px solid var(--hot);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 @media (max-height: 800px) {
   :root {
@@ -1824,7 +1836,7 @@ body.preview-expanded { overflow: hidden; }
   #projectDialog button,#studioHub button,#maker button { min-height: 44px; white-space: normal; }
   #maker .mnav,#studioHub .hubbar { flex-wrap: wrap; }
   #maker .fields { grid-template-columns: minmax(0,1fr); }
-  #toast { position: fixed; bottom: max(12px,env(safe-area-inset-bottom,0px)); z-index: 30; }
+  #toast { position: fixed; top: max(12px,env(safe-area-inset-top,0px)); bottom: auto; z-index: 30; pointer-events: none; }
 }
 @media (max-width: 345px) {
   header .brand { font-size: 15px; }

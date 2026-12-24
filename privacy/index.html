@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href="https://thestudio24.com/privacy/" />
+    <title>Privacy Notice · Studio 24</title>
+    <meta
+      name="description"
+      content="How Studio 24 handles local browser storage, optional AI chat briefs, optional developer API keys, local computer connections, and email updates."
+    />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content="Studio 24" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://thestudio24.com/privacy/" />
+    <meta property="og:title" content="Privacy Notice · Studio 24" />
+    <meta
+      property="og:description"
+      content="Local-first video editing: your videos stay in your browser. Learn how optional AI tools, RunPod, and email updates work."
+    />
+    <meta property="og:image" content="https://thestudio24.com/og-card.jpg" />
+    <link rel="stylesheet" href="/docs.css?v=rel2" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Studio 24 home"
+        ><img src="/mark.svg" alt="" />Studio<span>24</span></a
+      >
+      <nav aria-label="Primary">
+        <a href="/guides/cut-to-beat/">Guides</a>
+        <a href="/guides/ai-storyboard/">AI &amp; RunPod</a>
+        <a class="pill" href="/editor/">Open editor ›</a>
+      </nav>
+    </header>
+    <main>
+      <div class="eyebrow">PRIVACY &amp; LOCAL-FIRST ARCHITECTURE</div>
+      <h1>Your media stays in your browser.</h1>
+      <p class="lead">
+        Studio 24 is designed to work without an account, cloud uploads, or tracking cookies. Here
+        is exactly what stays local and when data leaves your device.
+      </p>
+
+      <h2>1. Video, audio, and projects (100% local)</h2>
+      <p>
+        Imported footage, photos, soundtracks, timelines, captions, storyboards, and version history
+        are stored locally in your browser’s <code>IndexedDB</code> database. Exporting video uses
+        your device’s browser codecs locally — Studio 24 never uploads your media to a remote
+        server.
+      </p>
+      <div class="callout">
+        <strong>Backup note:</strong> Browser storage is managed by your browser and can be cleared
+        when you clear site data or after 7 days of inactivity on Safari. Use
+        <strong>Projects → Save project with media</strong> to download a portable
+        <code>.studio24</code> backup for work you care about.
+      </div>
+
+      <h2>2. Keyless AI Director (Chat account mode)</h2>
+      <p>
+        By default, AI Director formats a plain-text shot prompt on your clipboard and opens
+        ChatGPT, Claude, or Gemini in a separate tab. No project data, media, or credentials are
+        placed in the URL, and Studio 24 never reads your chat account. Whatever you paste into that
+        provider’s site is governed by that provider’s terms and privacy policy.
+      </p>
+
+      <h2>3. Optional developer API keys</h2>
+      <p>
+        If you choose to enter an OpenAI, Anthropic, Google Gemini, or RunPod API key inside
+        <strong>Connections</strong> in browser mode:
+      </p>
+      <ul>
+        <li>The key is kept only in tab memory and cleared when you disconnect or reload.</li>
+        <li>
+          Requests are forwarded through Studio 24’s Google Apps Script relay exclusively to the
+          fixed HTTPS API endpoint of the provider you selected. The relay does not store keys,
+          prompts, or responses.
+        </li>
+        <li>
+          If you prefer that keys stay strictly on your own machine, pair the optional local
+          computer connector instead.
+        </li>
+      </ul>
+
+      <h2>4. Local computer pairing &amp; remote rendering</h2>
+      <p>
+        <strong>Connect computer</strong> pairs an explicitly approved tab on
+        <code>https://thestudio24.com</code> to a local loopback process
+        (<code>127.0.0.1:4324</code>) on your own machine. Managed RunPod rendering or manual
+        ComfyUI rendering starts only after you review the shot list, check a quote, and explicitly
+        confirm the batch. Only confirmed shot prompts and attached starting images are sent to the
+        rendering server.
+      </p>
+
+      <h2>5. Optional email updates &amp; cookies</h2>
+      <ul>
+        <li>
+          Studio 24 sets <strong>no advertising or analytics cookies</strong> for visitors.
+        </li>
+        <li>
+          If you explicitly submit your address in <strong>Updates</strong>, only your email address
+          and signup timestamp are recorded so we can send occasional Studio 24 release notes.
+        </li>
+        <li>
+          Static site files are hosted on GitHub Pages, which receives standard HTTP request logs
+          (such as IP address and user agent) when serving pages.
+        </li>
+      </ul>
+
+      <h2>6. Open-source software</h2>
+      <p>
+        Browser video muxing and encoding uses <strong>Mediabunny</strong>, distributed under the
+        Mozilla Public License 2.0. View the full attribution at
+        <a href="/lib/NOTICE.txt">/lib/NOTICE.txt</a> and license text at
+        <a href="/lib/MPL-2.0.txt">/lib/MPL-2.0.txt</a>.
+      </p>
+
+      <div class="ctaRow">
+        <a class="cta" href="/editor/">Open editor ›</a>
+        <a class="ghost" href="/">Back to home</a>
+      </div>
+    </main>
+    <footer>
+      <span>Studio 24 · Updated December 24, 2026</span>
+      <div class="footerLinks">
+        <a href="/">Home</a>
+        <a href="/guides/cut-to-beat/">Guides</a>
+        <a href="/lib/NOTICE.txt">Licenses</a>
+        <a href="https://github.com/figrec-png/thestudio24-site" target="_blank" rel="noreferrer"
+          >GitHub ↗</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

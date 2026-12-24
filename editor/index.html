@@ -6,13 +6,27 @@
   <meta name="theme-color" content="#121316">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'">
-  <title>Studio 24 · Video editor</title>
-  <meta name="description" content="Free browser video editor with storyboards, AI Director and RunPod. Use your own provider keys. No Studio 24 account required.">
+  <title>Studio 24 · Free Browser Video Editor</title>
+  <meta name="description" content="Cut video to the beat, plan shots with AI Director, and export in 1080p right in your browser. Free and local-first, with no account required.">
   <link rel="canonical" href="https://thestudio24.com/editor/">
-  <link rel="icon" href="/mark.svg">
-  <link rel="stylesheet" href="editor.css?v=chat6">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="Studio 24">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thestudio24.com/editor/">
+  <meta property="og:title" content="Studio 24 · Free Browser Video Editor">
+  <meta property="og:description" content="Edit video to the beat, plan shots with AI Director, and export 1080p locally in your browser. No signup required.">
+  <meta property="og:image" content="https://thestudio24.com/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Studio 24 · Free Browser Video Editor">
+  <meta name="twitter:description" content="Cut video to the beat and export 1080p in your browser. Free, local-first, no signup required.">
+  <meta name="twitter:image" content="https://thestudio24.com/og-card.jpg">
+  <link rel="stylesheet" href="editor.css?v=rel2">
 </head>
-<body>
+<body><noscript><p style="padding:24px;font-family:system-ui,sans-serif;color:#fff;background:#121316">Studio 24 runs locally in your browser and requires JavaScript. Enable JavaScript or return to <a href="/" style="color:#ff8657">thestudio24.com</a>.</p></noscript>
     <header>
       <a class="brand" href="/" aria-label="Studio 24 home" title="Studio 24 home"><i></i>Studio <strong>24</strong></a>
       <button id="desk" class="ghost" hidden>Storyboard</button>
@@ -262,7 +276,16 @@
           <div class="rails"><span data-icon="video"></span><span data-icon="music"></span></div>
           <div id="scroll">
             <div id="timeline">
-              <div id="ruler" aria-label="Seek in timeline"></div>
+              <div
+                id="ruler"
+                role="slider"
+                tabindex="0"
+                aria-label="Timeline playhead"
+                aria-valuemin="0"
+                aria-valuemax="0"
+                aria-valuenow="0"
+                aria-valuetext="00:00:00"
+              ></div>
               <div id="clips"></div>
               <button id="wave" title="Select soundtrack">
                 <canvas id="waveform"></canvas><span id="trackLabel"></span>
@@ -331,16 +354,17 @@
           <button id="demo" class="ghost" data-icon="video">Open Afterglow demo</button>
         </div>
         <section id="driveStatus" hidden>
-          <b>SB-XTM5</b><span role="status"></span><button id="backUpNow">Back up now</button>
+          <b id="driveName">Backup drive</b><span role="status"></span><button id="backUpNow">Back up now</button>
         </section>
+        <small id="storageInfo"></small>
         <small>Edits stay in this browser. Save project with media downloads a .studio24 backup of
           <strong id="backupName"></strong>. <a class="accountLink" href="/">Studio 24 home</a></small>
       </div>
     </dialog>
-    <dialog id="output">
+    <dialog id="output" aria-labelledby="exportTitle">
       <div class="line">
-        <h2>Export video</h2>
-        <button id="closeOutput" class="ghost">✕</button>
+        <h2 id="exportTitle">Export video</h2>
+        <button id="closeOutput" class="ghost" aria-label="Close export">✕</button>
       </div>
       <p id="info"></p>
       <label
@@ -349,11 +373,13 @@
           <option value="720">720p · Smaller file</option>
         </select></label
       >
-      <p id="result">Encoded on this device. MP4 when supported, otherwise WebM.</p>
+      <p id="result" role="status" aria-live="polite">
+        Encoded on this device. MP4 when supported, otherwise WebM.
+      </p>
       <progress id="progress" max="1" value="0" hidden></progress>
       <button class="primary" id="render" data-icon="export">Export video</button
       ><button id="cancel" hidden>Cancel</button> <a id="download" hidden>Save again</a>
     </dialog>
     <div id="toast" role="status" hidden></div>
-    <script type="module" src="editor.mjs?v=chat6"></script></body>
+    <script type="module" src="editor.mjs?v=rel2"></script></body>
 </html>

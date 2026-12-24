@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href="https://thestudio24.com/guides/ai-storyboard/" />
+    <title>Turn a ChatGPT, Claude, or Gemini Shot List into a Storyboard · Studio 24</title>
+    <meta
+      name="description"
+      content="Use Studio 24 AI Director with your existing ChatGPT, Claude, or Gemini chat account — no API key needed. Export native ComfyUI Wan 2.2/LTX-2.5 graphs or pair a local worker for RunPod."
+    />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content="Studio 24" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://thestudio24.com/guides/ai-storyboard/" />
+    <meta
+      property="og:title"
+      content="Plan a Shot List with ChatGPT, Claude, or Gemini · Studio 24"
+    />
+    <meta
+      property="og:description"
+      content="Zero-API-key AI Director shot planning, ComfyUI JSON workflow export, and optional local RunPod rendering with a 20-minute auto-stop."
+    />
+    <meta property="og:image" content="https://thestudio24.com/og-card.jpg" />
+    <link rel="stylesheet" href="/docs.css?v=rel2" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Studio 24 home"
+        ><img src="/mark.svg" alt="" />Studio<span>24</span></a
+      >
+      <nav aria-label="Primary">
+        <a href="/guides/cut-to-beat/">Beat-Sync Guide</a>
+        <a href="/privacy/">Privacy</a>
+        <a class="pill" href="/editor/#director">Open AI Director ›</a>
+      </nav>
+    </header>
+    <main>
+      <div class="eyebrow">GUIDE · AI DIRECTOR, COMFYUI &amp; RUNPOD</div>
+      <h1>Turn a ChatGPT, Claude, or Gemini shot list into a storyboard.</h1>
+      <p class="lead">
+        You do not need developer API keys or a paid GPU to plan a sequence. Start with your
+        existing chat account, refine every shot on the storyboard, and render only if and when you
+        choose.
+      </p>
+
+      <div class="ctaRow">
+        <a class="cta" href="/editor/#director">Open AI Director ›</a>
+        <a class="ghost" href="/editor/">Open editor</a>
+      </div>
+
+      <h2>Step 1 — Plan shots for free (no API key)</h2>
+      <ol>
+        <li>
+          Open <a href="/editor/#director">AI Director</a>, write your creative brief, and choose
+          shot count, duration (2–8 sec), and aspect ratio (<code>16:9</code>, <code>9:16</code>, or
+          <code>1:1</code>).
+        </li>
+        <li>
+          Pick <strong>ChatGPT</strong>, <strong>Claude</strong>, or <strong>Gemini</strong> and
+          click <strong>Copy brief &amp; open</strong>. Studio 24 copies a structured JSON prompt to
+          your clipboard and opens the provider’s site without putting project data in the URL.
+        </li>
+        <li>
+          Paste and send the prompt there, copy the full reply, and paste it back into Studio 24’s
+          <strong>Paste a reply</strong> box to preview and edit every shot card.
+        </li>
+        <li>
+          Click <strong>Append to storyboard</strong>. On a fresh board, your new sequence cleanly
+          replaces the starter example shots. Planning never starts a render or rents a GPU.
+        </li>
+      </ol>
+
+      <h2>Step 2 — Refine shots &amp; export native ComfyUI JSON</h2>
+      <p>
+        On the <strong>Storyboard</strong>, you can lock seeds, attach starting PNG/JPEG frames, and
+        pick between <strong>Wan 2.2 · 5B</strong> (silent video) and <strong>LTX-2.5 · 22B</strong>
+        (video with synchronized audio). Click <strong>Export ComfyUI JSON ↓</strong> on any shot to
+        download a native API workflow graph that requires zero custom ComfyUI nodes.
+      </p>
+
+      <h2>Step 3 — Optional local connector &amp; RunPod rendering</h2>
+      <p>
+        If you want Studio 24 to manage GPU quotes, rendering, clip downloads, and shutdown through
+        your own RunPod account or an existing ComfyUI tunnel:
+      </p>
+      <ul>
+        <li>
+          <strong>Requirements before downloading:</strong> A computer with
+          <strong>Node.js 22+</strong> and <strong>Python 3.10+</strong> (or the Studio 24 Mac
+          app). Extract the connector ZIP from <strong>Connections → Set up a computer</strong> and
+          run <code>node server.mjs</code> locally.
+        </li>
+        <li>
+          <strong>Explicit quote before any charge:</strong> Choose
+          <strong>Review shot</strong> or <strong>Review all shots</strong> to fetch a live GPU
+          price quote (valid for 3 minutes). Nothing rents until you explicitly confirm
+          <strong>Rent GPU &amp; render</strong>.
+        </li>
+        <li>
+          <strong>Cost guardrails:</strong> Managed Wan 2.2 sessions request a dedicated Secure
+          Cloud GPU with a provider-side <strong>20-minute auto-stop</strong> (RunPod notes stopping
+          can take up to ~90 seconds past the cutoff). In one measured December 23, 2026 live test
+          of a single 4-second <code>768 × 448</code> Wan clip on an NVIDIA A40 ($0.59/hr), total
+          setup-to-shutdown time was 3m 53s (~$0.04 GPU compute before storage; actual timings and
+          prices vary by GPU availability, downloads, and batch size).
+        </li>
+      </ul>
+
+      <div class="callout">
+        <strong>Ready to cut finished clips?</strong> Bring takes into the timeline and follow
+        <a href="/guides/cut-to-beat/">Cut video to the beat in your browser ›</a>
+      </div>
+    </main>
+    <footer>
+      <span>Studio 24 · Free browser video editor</span>
+      <div class="footerLinks">
+        <a href="/">Home</a>
+        <a href="/editor/#director">AI Director</a>
+        <a href="/guides/cut-to-beat/">Beat-Sync guide</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
+    </footer>
+  </body>
+</html>

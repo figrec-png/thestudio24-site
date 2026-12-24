@@ -3,51 +3,146 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0a0a0b" />
-    <link rel="canonical" href="https://thestudio24.com/"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'"><title>Studio 24 · Video editing in your browser</title>
+    <meta name="theme-color" content="#0b0b0d" />
+    <link rel="canonical" href="https://thestudio24.com/" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'"
+    />
+    <title>Studio 24 · Free Browser Video Editor — Cut to the Beat</title>
     <meta
       name="description"
-      content="Edit video to the beat, add titles and export in 1080p. Free to use without an account."
+      content="Cut video to the beat, plan shots with AI Director, and export in 1080p right in your browser. Free and local-first, with no signup required."
     />
-    <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/home.css?v=open5" />
-    <script type="module" src="/home.mjs?v=open5"></script>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content="Studio 24" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thestudio24.com/" />
+    <meta property="og:title" content="Studio 24 · Make every cut count." />
+    <meta
+      property="og:description"
+      content="Cut video to the beat, plan shots with AI Director, and export 1080p locally in your browser. Free, with no signup required."
+    />
+    <meta property="og:image" content="https://thestudio24.com/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Studio 24 · Free Browser Video Editor" />
+    <meta
+      name="twitter:description"
+      content="Cut video to the beat, plan shots with AI Director, and export 1080p locally. Free, no signup required."
+    />
+    <meta name="twitter:image" content="https://thestudio24.com/og-card.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Studio 24",
+        "url": "https://thestudio24.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "Modern desktop or mobile browser; Chrome or Edge recommended for 1080p MP4 export.",
+        "description": "Free, local-first browser video editor with 24 fps beat-sync editing, music video assembly, keyless AI Director shot planning, storyboarding, and 1080p local export.",
+        "image": "https://thestudio24.com/og-card.jpg",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/home.css?v=rel2" />
+    <script type="module" src="/home.mjs?v=rel2"></script>
   </head>
   <body>
+    <noscript>
+      <div class="noscriptBanner">
+        Studio 24 is a browser-based video editor that runs locally using JavaScript. Enable
+        JavaScript to use the editor, or read our
+        <a href="/guides/cut-to-beat/">editing guides</a> and <a href="/privacy/">privacy notice</a>.
+      </div>
+    </noscript>
     <main>
       <section class="hero">
         <div class="film" aria-hidden="true">
-          <video muted playsinline preload="none" poster="/reel/0.jpg" data-src="/reel/0.mp4"></video>
-          <video muted playsinline preload="none" poster="/reel/1.jpg" data-src="/reel/1.mp4"></video>
-          <video muted playsinline preload="none" poster="/reel/2.jpg" data-src="/reel/2.mp4"></video>
-          <video muted playsinline preload="none" poster="/reel/3.jpg" data-src="/reel/3.mp4"></video>
+          <video
+            muted
+            playsinline
+            preload="none"
+            poster="/reel/0.jpg"
+            data-src="/reel/preview-0.mp4"
+            data-label="01 Eclipse"
+          ></video>
+          <video
+            muted
+            playsinline
+            preload="none"
+            poster="/reel/2.jpg"
+            data-src="/reel/preview-2.mp4"
+            data-label="02 Orbit"
+          ></video>
+          <video
+            muted
+            playsinline
+            preload="none"
+            poster="/reel/3.jpg"
+            data-src="/reel/preview-3.mp4"
+            data-label="03 The gate"
+          ></video>
+          <video
+            muted
+            playsinline
+            preload="none"
+            poster="/reel/1.jpg"
+            data-src="/reel/preview-1.mp4"
+            data-label="04 Daybreak"
+          ></video>
         </div>
         <header>
           <a class="brand" href="/" aria-label="Studio 24 home"
             ><img width="44" height="44" src="/mark.svg" alt="" />Studio<span>24</span></a
           >
-          <nav>
-            <button id="watch">Watch demo ▶</button>
-            <button id="updates" aria-haspopup="dialog">Email updates <span>↗</span></button>
-            <button id="manage" hidden>Dashboard</button>
-            <button id="logout" hidden>Sign out</button>
+          <nav aria-label="Primary">
+            <a class="navLink" href="/guides/cut-to-beat/">Guides</a>
+            <button id="watch" type="button">Watch demo ▶</button>
+            <button id="updates" type="button" aria-haspopup="dialog">
+              Updates <span>↗</span>
+            </button>
+            <button id="manage" type="button" hidden>Dashboard</button>
+            <button id="logout" type="button" hidden>Sign out</button>
           </nav>
         </header>
         <div class="copy">
-          <div class="eyebrow"><i></i> Free for everyone <b>/</b> Video editor</div>
+          <div class="eyebrow"><i></i> Free for everyone <b>/</b> Browser video editor</div>
           <h1>Make every<br />cut <em>count.</em></h1>
           <p>
-            Plan shots with AI Director, cut to the beat and export in 1080p. Use your own AI and RunPod accounts. No signup required.
+            Cut video to the beat, add titles and export in 1080p right in your browser. Free and
+            local-first, with optional AI shot planning and GPU rendering when you want them.
           </p>
           <div class="launchActions">
-            <a class="cta" id="request" href="/editor/">Open editor <span aria-hidden="true">›</span></a>
-            <a id="tools" href="/editor/#connections">AI Director &amp; RunPod <span>↗</span></a>
+            <a class="cta" id="request" href="/editor/"
+              >Open editor <span aria-hidden="true">›</span></a
+            >
+            <a class="secondaryLink" href="/editor/?demo=1">Try the 16-second demo</a>
+            <a id="tools" href="/editor/#director">Plan shots with AI <span>↗</span></a>
           </div>
         </div>
         <div class="deck" aria-label="Studio 24 demo reel">
           <div class="transport">
-            <button id="play" aria-label="Play demo reel"><span></span></button>
-            <strong>Afterglow</strong><span class="sub">Demo reel</span>
+            <button id="play" type="button" aria-label="Play demo reel"><span></span></button>
+            <strong>Afterglow</strong><span class="sub">Demo reel · 120 BPM</span>
+            <button
+              id="soundToggle"
+              type="button"
+              class="soundBtn"
+              aria-pressed="false"
+              title="Toggle 120 BPM demo score"
+            >
+              Sound off
+            </button>
             <div class="clock"><output id="tc">00:00:00</output> <b>/</b> 00:16:00</div>
           </div>
           <div id="rail">
@@ -65,39 +160,190 @@
           </div>
         </div>
       </section>
+
       <section class="features" aria-label="Editor features">
         <article>
-          <span>01 / EDIT</span>
+          <span>01 / BEAT-SYNC EDIT</span>
           <h2>Find the beat.</h2>
           <p>
-            Drop in a track and time your cuts to the music. Trim, split and rearrange shots on a 24 fps
-            timeline.
+            Drop in a soundtrack and align cuts to the tempo on a 24 fps timeline, or assemble a
+            full music video with synced captions and character continuity.
           </p>
         </article>
         <article>
-          <span>02 / EXPERIMENT</span>
-          <h2>Keep the first cut.</h2>
+          <span>02 / KEEP THE FIRST CUT</span>
+          <h2>Experiment freely.</h2>
           <p>
-            Try a vertical edit, change the grade or add a title. Restore a previous version as a
-            separate project.
+            Try a 9:16 vertical edit, change the grade or add titles. Your first cut stays pinned
+            automatically alongside recent saves so you can restore a copy anytime.
           </p>
         </article>
         <article>
-          <span>03 / EXPORT</span>
+          <span>03 / LOCAL EXPORT</span>
           <h2>Take it with you.</h2>
           <p>
-            Export a finished video in 720p or 1080p. Save an editable project with your original media
-            included.
+            Export finished 720p or 1080p video directly on your device. Download a portable
+            <code>.studio24</code> project file with your original media included.
           </p>
         </article>
       </section>
+
+      <section class="showcase" aria-labelledby="showcaseHeading">
+        <div class="sectionHead">
+          <span class="eyebrowSmall">INSIDE THE WORKSPACE</span>
+          <h2 id="showcaseHeading">From rough idea to beat-cut export in one tab.</h2>
+        </div>
+        <div class="showcaseGrid">
+          <article class="shotCard">
+            <figure>
+              <img
+                src="/img/editor-timeline.jpg"
+                width="1280"
+                height="780"
+                loading="lazy"
+                decoding="async"
+                alt="Studio 24 browser timeline showing Afterglow clips aligned over a 120 BPM audio waveform"
+              />
+            </figure>
+            <div class="shotBody">
+              <span>TIMELINE &amp; MUSIC VIDEO</span>
+              <h3>24 fps editing with live waveform</h3>
+              <p>
+                Import clips, photos, and music straight from disk. Estimate tempo automatically,
+                cut to the beat, add lower-third titles, or export synced <code>.srt</code>
+                captions.
+              </p>
+              <a class="cardLink" href="/editor/?demo=1">Try the Afterglow demo ›</a>
+            </div>
+          </article>
+          <article class="shotCard">
+            <figure>
+              <img
+                src="/img/ai-director.jpg"
+                width="1280"
+                height="780"
+                loading="lazy"
+                decoding="async"
+                alt="Studio 24 AI Director dialog for writing a creative brief and copying it to ChatGPT, Claude, or Gemini"
+              />
+            </figure>
+            <div class="shotBody">
+              <span>KEYLESS AI DIRECTOR</span>
+              <h3>Plan shots with your existing chat account</h3>
+              <p>
+                Write your brief, copy the formatted prompt into ChatGPT, Claude, or Gemini, and
+                paste the reply back to preview and edit every shot — no API key required.
+              </p>
+              <a class="cardLink" href="/editor/#director">Open AI Director ›</a>
+            </div>
+          </article>
+          <article class="shotCard">
+            <figure>
+              <img
+                src="/img/storyboard.jpg"
+                width="1280"
+                height="780"
+                loading="lazy"
+                decoding="async"
+                alt="Studio 24 storyboard with shot list, Wan 2.2 render settings, seed controls, and ComfyUI JSON export"
+              />
+            </figure>
+            <div class="shotBody">
+              <span>STORYBOARD &amp; OPTIONAL GPU</span>
+              <h3>Export ComfyUI graphs or pair your computer</h3>
+              <p>
+                Lock seeds, attach starting frames, and export clean Wan 2.2 or LTX-2.5 ComfyUI
+                workflows. Optionally connect a local Mac/Node worker for quoted RunPod batches with
+                a 20-minute auto-stop.
+              </p>
+              <a class="cardLink" href="/guides/ai-storyboard/">Read AI &amp; RunPod guide ›</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="trust" aria-labelledby="trustHeading">
+        <div class="sectionHead">
+          <span class="eyebrowSmall">TRANSPARENT BY DESIGN</span>
+          <h2 id="trustHeading">Your files stay yours. No account wall.</h2>
+        </div>
+        <div class="trustGrid">
+          <article>
+            <h3>Local-first privacy</h3>
+            <p>
+              Videos, audio tracks, and drafts stay inside your browser’s IndexedDB storage and are
+              never uploaded to Studio 24 servers. Save a <code>.studio24</code> backup for
+              important projects, since browsers can reclaim storage on inactive sites.
+            </p>
+            <a class="cardLink" href="/privacy/">Read the privacy notice ›</a>
+          </article>
+          <article>
+            <h3>Tested browsers</h3>
+            <p>
+              <strong>Chrome &amp; Edge (desktop):</strong> full editing and 720p/1080p MP4 export.
+              <br />
+              <strong>Safari &amp; Firefox:</strong> editing, storyboards, and
+              <code>.studio24</code> project portability (built-in video/audio export depends on
+              browser WebCodecs support; mobile defaults to 720p).
+            </p>
+          </article>
+          <article>
+            <h3>Optional AI &amp; GPU costs</h3>
+            <p>
+              Editing, beat-sync, keyless AI chat planning, and local export are free. Developer API
+              keys and RunPod rentals are optional and billed strictly by your own providers —
+              Studio 24 never rents a GPU without an explicit quoted confirmation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="guides" aria-labelledby="guidesHeading">
+        <div class="sectionHead">
+          <span class="eyebrowSmall">GUIDES</span>
+          <h2 id="guidesHeading">Start with a workflow.</h2>
+        </div>
+        <div class="guideGrid">
+          <a class="guideCard" href="/guides/cut-to-beat/">
+            <span>GUIDE · 3 MIN</span>
+            <h3>Cut video to the beat in your browser</h3>
+            <p>
+              Drop a song, verify BPM, align clips on a 24 fps grid, and export 1080p MP4 without
+              installing software.
+            </p>
+            <b>Read guide ›</b>
+          </a>
+          <a class="guideCard" href="/guides/ai-storyboard/">
+            <span>GUIDE · 4 MIN</span>
+            <h3>Turn a ChatGPT, Claude, or Gemini shot list into a storyboard</h3>
+            <p>
+              Plan continuous scenes with zero API keys, export native ComfyUI graphs, and see what
+              is needed if you want optional local RunPod rendering.
+            </p>
+            <b>Read guide ›</b>
+          </a>
+        </div>
+      </section>
+
       <footer>
-        <span>Studio 24</span><span id="environment">Free · No signup required</span
-        ><a id="again" href="/editor/">Open editor ›</a>
+        <div class="footerBrand">
+          <strong>Studio 24</strong>
+          <span id="environment">Free · Local-first · No signup required</span>
+        </div>
+        <div class="footerLinks">
+          <a id="again" href="/editor/">Open editor ›</a>
+          <a href="/guides/cut-to-beat/">Guides</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/lib/NOTICE.txt">Licenses (MPL-2.0)</a>
+          <a href="https://github.com/figrec-png/thestudio24-site" target="_blank" rel="noreferrer"
+            >GitHub ↗</a
+          >
+        </div>
       </footer>
     </main>
+
     <dialog id="modal" aria-labelledby="title">
-      <button id="dismiss" aria-label="Close">×</button>
+      <button id="dismiss" type="button" aria-label="Close">×</button>
       <div class="eyebrow"><i></i> Studio 24</div>
       <h2 id="title"></h2>
       <p id="intro"></p>
@@ -129,12 +375,15 @@
       <div id="people" hidden>
         <div class="reviewHeader">
           <strong id="requestStatus" role="status"></strong>
-          <button id="refresh" type="button">Refresh</button>
+          <div class="reviewActions">
+            <button id="exportCsv" type="button">Export CSV</button>
+            <button id="refresh" type="button">Refresh</button>
+          </div>
         </div>
         <div id="requestRows"></div>
         <details id="previous">
           <summary>Previous access requests</summary>
-          <p>These requests did not sign anyone up for email updates.</p>
+          <p>These historical requests did not sign anyone up for email updates.</p>
           <div id="oldRows"></div>
         </details>
         <a id="personal" href="/?saved">Open my previous workspace ↗</a>
@@ -142,7 +391,7 @@
       </div>
       <a class="cta" id="start" hidden href="/editor/">Open editor ›</a>
       <p id="fine"></p>
-      <button id="switch" hidden></button>
+      <button id="switch" type="button" hidden></button>
     </dialog>
   </body>
 </html>
