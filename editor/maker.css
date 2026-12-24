@@ -1,0 +1,280 @@
+#openMaker {
+  background: #33241f;
+  color: #ff9b70;
+  border-color: #66402e;
+}
+#openMaker:hover {
+  background: #492b21;
+}
+#castButton,
+#lyricButton {
+  margin: 0 0 10px;
+  width: 100%;
+  color: #ffae8c;
+}
+#maker {
+  width: min(94vw, 690px);
+  height: fit-content;
+  max-height: 92dvh;
+  overflow: hidden;
+  padding: 0;
+  color: #efeff2;
+  border: 1px solid #3b3d44;
+}
+#maker[open] {
+  display: flex;
+  flex-direction: column;
+}
+#maker .mheader,
+#maker .mnav,
+#maker .mline,
+#maker .mfoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#maker .mheader {
+  justify-content: space-between;
+  padding: 20px 23px 8px;
+}
+#maker h2 {
+  font-size: 24px;
+  margin-top: 3px;
+  letter-spacing: -0.8px;
+}
+#maker small {
+  font: 10px var(--mono);
+  color: var(--hot);
+  letter-spacing: 2px;
+}
+#maker .mnav {
+  border-bottom: 1px solid var(--line);
+  padding: 0 22px;
+}
+#maker .mnav button {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  color: #b5b8c4;
+  padding: 12px 6px;
+}
+#maker .mnav button.chosen {
+  color: #fff;
+  border-color: var(--hot);
+}
+#formBody {
+  padding: 19px 23px 21px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#maker p,
+#maker .minfo,
+#makerStatus {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #babec6;
+  margin: 0 0 15px;
+}
+#maker .minfo {
+  margin: 10px 0 15px;
+  font-size: 12px;
+  color: #dedfe4;
+  overflow-wrap: anywhere;
+}
+#maker #makerStatus {
+  margin: 0;
+  flex: 1;
+  font-size: 12px;
+  color: #ebc5b0;
+}
+#maker .mfoot {
+  border-top: 1px solid #35373e;
+  background: #16171a;
+  padding: 14px 23px;
+}
+#maker .fields {
+  display: flex;
+  gap: 12px;
+}
+#maker .fields label {
+  flex: 1;
+  min-width: 0;
+}
+#maker .mline {
+  margin-bottom: 11px;
+}
+#maker .mline select {
+  flex: 1;
+}
+#maker summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-weight: 550;
+}
+#maker textarea {
+  resize: vertical;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    Arial,
+    sans-serif;
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+#maker #montage {
+  display: flex;
+  gap: 3px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+#montage img {
+  width: 0;
+  flex: 1;
+  height: 100px;
+  object-fit: cover;
+}
+#maker .mshot img {
+  width: 55px;
+  border-radius: 6px;
+}
+#maker .mshot span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+#maker .mshot input[type='number'],
+#phrases input[type='number'] {
+  width: 84px;
+}
+#maker .mshot input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+}
+#phrases input:not([type='number']) {
+  flex: 1;
+  font-size: 13px;
+}
+#maker .portrait {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#hero {
+  width: 39%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 8px;
+}
+#maker .portrait > div {
+  flex: 1;
+  min-width: 0;
+}
+#casting {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+#casting button {
+  display: block;
+  font-size: 11px;
+  text-align: left;
+  overflow: hidden;
+  padding: 2px;
+  border-width: 2px;
+}
+#casting button[aria-pressed='true'] {
+  border-color: var(--hot);
+  background: #3a261f;
+  color: #ffb793;
+}
+#casting img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 5px;
+  object-fit: cover;
+}
+#casting span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  padding: 4px;
+}
+#scan {
+  color: var(--hot);
+}
+#clips button.marked span {
+  color: #ffca9c;
+}
+@media (max-width: 920px) {
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 4px;
+    padding: 7px;
+  }
+  .right {
+    gap: 4px;
+  }
+  header .right button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 530px) {
+  header .right {
+    overflow: auto;
+  }
+  #openMaker svg,
+  #direct svg,
+  #export svg {
+    display: none;
+  }
+  header .right button {
+    font-size: 12px;
+  }
+  #maker .mfoot {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  #makerStatus {
+    min-width: 100%;
+  }
+  #formBody {
+    padding: 15px;
+  }
+  #maker .fields {
+    gap: 6px;
+  }
+  #maker .mline {
+    gap: 4px;
+  }
+  #maker .mline button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  #maker #phrases input[type='number'] {
+    width: 66px;
+    padding: 6px;
+  }
+  #maker .mnav {
+    gap: 5px;
+    padding: 0 12px;
+  }
+}
+#maker .mshot select {
+  max-width: 125px;
+  font-size: 12px;
+}
+@media (max-width: 500px) {
+  #maker .mshot img {
+    display: none;
+  }
+  #maker .mshot select {
+    max-width: 85px;
+  }
+}

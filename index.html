@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a0a0b" />
-    <meta name="request-form" content="https://docs.google.com/forms/d/e/1FAIpQLSdgdHWszZNxS0ZYqh53ENtwLiSZ64dax0iHFY9lQsHsKyh5DQ/viewform"><link rel="canonical" href="https://thestudio24.com/"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'"><title>Studio 24 · Video editing in your browser</title>
+    <link rel="canonical" href="https://thestudio24.com/"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; script-src 'self' blob:; connect-src 'self' https://script.google.com https://*.googleusercontent.com; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'"><title>Studio 24 · Video editing in your browser</title>
     <meta
       name="description"
-      content="Edit video to the beat, add titles and export in 1080p. Request an invitation to Studio 24."
+      content="Edit video to the beat, add titles and export in 1080p. Free to use without an account."
     />
     <link rel="icon" href="/mark.svg" />
-    <link rel="stylesheet" href="/home.css?v=members4" />
-    <script type="module" src="/home.mjs?v=members4"></script>
+    <link rel="stylesheet" href="/home.css?v=public1" />
+    <script type="module" src="/home.mjs?v=public1"></script>
   </head>
   <body>
     <main>
@@ -28,18 +28,18 @@
           >
           <nav>
             <button id="watch">Watch demo ▶</button><button id="manage" hidden>Requests</button
-            ><button id="login">Member sign in <span>↗</span></button
+            ><button id="login" hidden>Legacy member sign in <span>↗</span></button
             ><button id="logout" hidden>Sign out</button>
           </nav>
         </header>
         <div class="copy">
-          <div class="eyebrow"><i></i> Free by invitation <b>/</b> Video editor</div>
+          <div class="eyebrow"><i></i> Free for everyone <b>/</b> Video editor</div>
           <h1>Make every<br />cut <em>count.</em></h1>
           <p>
             Cut footage to the beat. Add titles. Export in 1080p. All in your browser, with your media on
             your device.
           </p>
-          <button class="cta" id="request">Request access <span>↗</span></button>
+          <a class="cta" id="request" href="/editor/">Open editor <span>↗</span></a>
         </div>
         <div class="deck" aria-label="Studio 24 demo reel">
           <div class="transport">
@@ -89,8 +89,8 @@
         </article>
       </section>
       <footer>
-        <span>Studio 24</span><span id="environment">Membership by invitation</span
-        ><button id="again">Request access ↗</button>
+        <span>Studio 24</span><span id="environment">Free · No signup required</span
+        ><a id="again" href="/editor/">Open editor ↗</a>
       </footer>
     </main>
     <dialog id="modal" aria-labelledby="title">
@@ -123,7 +123,7 @@
             disabled
         /></label>
         <label hidden>Company<input name="company" tabindex="-1" autocomplete="off" /></label>
-        <button class="cta" id="submit">Request access</button>
+        <button class="cta" id="submit">Sign in</button>
       </form>
       <p id="feedback" role="status"></p>
       <div id="people" hidden>

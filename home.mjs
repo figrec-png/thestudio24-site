@@ -59,7 +59,7 @@ async function startEditor() {
   document.querySelector('footer').hidden = true;
   const home = document.getElementById('request');
   home.textContent = 'Back home';
-  home.onclick = () => location.assign('/');
+  home.href = '/';
   try {
     const status = await api('me');
     if (!status.member) {
@@ -75,7 +75,7 @@ async function startEditor() {
   }
 }
 
-if (location.protocol!=='https:' && location.hostname!=='127.0.0.1'){location.replace('https://thestudio24.com/');} else if (location.search==='?editor') {await startEditor();} else {
+if (location.protocol!=='https:' && location.hostname!=='127.0.0.1'){location.replace('https://thestudio24.com/');} else if (location.search==='?editor') {location.replace('/editor/');} else if (location.search==='?member-editor') {await startEditor();} else {
 const el = (id) => document.getElementById(id);
 const video = [...document.querySelectorAll('.film video')];
 let scene = 0,
@@ -228,7 +228,7 @@ function view(next) {
     fields[name].disabled = !show;
   }
   fields.code.value = '';
-  el('switch').hidden = !label;
+  el('switch').hidden = next !== 'verify';
   el('switch').textContent = login
     ? 'Request access instead'
     : verify
@@ -240,10 +240,9 @@ function view(next) {
 }
 el('dismiss').onclick = () => modal.close();
 modal.addEventListener('close', () => form.reset());
-el('switch').onclick = () => view(mode === 'login' ? 'request' : 'login');
-el('request').onclick = el('again').onclick = () =>
-  me.member ? location.assign('/?editor') : view('request');
-el('login').onclick = () => (me.member ? location.assign('/?editor') : view('login'));
+el('switch').onclick = () => view('login');
+// The public editor links are ordinary links and never require membership.
+el('login').onclick = () => (me.member ? location.assign('/?member-editor') : view('login'));
 el('logout').onclick = async () => {
   await api('logout', {});
   location.replace('/');
@@ -262,7 +261,7 @@ form.onsubmit = async (e) => {
     if (action === 'verify') payload.code = fields.code.value;
     const data = await api(action, payload);
     if (action === 'verify') {
-      location.replace(data.admin ? '/?requests' : '/?editor');
+      location.replace(data.admin ? '/?requests' : '/?member-editor');
       return;
     }
     if (mode === action && modal.open) view(action === 'request' ? 'sent' : 'verify');
@@ -450,34 +449,21 @@ el('manage').onclick = manage;
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) location.reload();
 });
-try {
-  me = await api('me');
-  if (me.preview) el('environment').textContent = 'Local preview · Email delivery off';
-  if (me.member) {
-    el('request').textContent = el('again').textContent = 'Open editor ↗';
-    el('environment').textContent = 'Signed in · Projects stay on this device';
-    el('manage').hidden = !me.admin;
-    el('watch').hidden = true;
-    el('login').hidden = true;
-    el('logout').hidden = false;
-    if (me.admin && location.search === '?requests') manage();
-  } else {
-    if (requestForm) {
-      for (const id of ['request', 'again']) {
-        const button = el(id),
-          link = document.createElement('a');
-        link.id = id;
-        link.className = button.className;
-        link.href = requestForm;
-        link.rel = 'noopener noreferrer';
-        link.innerHTML = 'Request access <span aria-hidden="true">↗</span>';
-        button.replaceWith(link);
-      }
-    }
-    if (location.search === '?signin' || location.search === '?requests') view('login');
+// Only explicit legacy sign-in and administrator routes use the membership service.
+if (location.search === '?signin' || location.search === '?requests') {
+  try {
+    me = await api('me');
+    if (me.member) {
+      if (location.search === '?signin') {
+        location.replace('/?member-editor');
+      } else if (me.admin) {
+        el('manage').hidden = false;
+        el('logout').hidden = false;
+        manage();
+      } else location.replace('/?member-editor');
+    } else view('login');
+  } catch {
+    el('environment').textContent = 'Legacy sign-in temporarily unavailable. The public editor is still open.';
   }
-} catch {
-  el('environment').textContent = 'Membership service temporarily unavailable';
 }
-
 }

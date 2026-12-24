@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121316" />
+    <title>Studio 24 · Free browser video editor</title>
+    <meta name="description" content="Edit videos, cut to the beat, add titles and export with Studio 24. Your projects and media stay in your browser. No sign-in required." />
+    <link rel="canonical" href="https://thestudio24.com/editor/" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; script-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'" />
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="editor.css" />
+    <link rel="stylesheet" href="hub.css" />
+    <link rel="stylesheet" href="maker.css" />
+    <link rel="stylesheet" href="projects.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="Studio 24 home"><i></i>Studio <strong>24</strong></a>
+      <button id="desk" class="ghost" hidden>Storyboard</button>
+      <div class="project">
+        <input id="name" aria-label="Project name" maxlength="80" value="Afterglow" /><span
+          id="saved"
+          role="status"
+          >Opening project…</span
+        >
+      </div>
+      <button
+        id="projects"
+        class="ghost"
+        title="Projects and version history"
+        aria-haspopup="dialog"
+        aria-label="Projects"
+        data-icon="folder"
+      >
+        <span>Projects</span>
+      </button>
+      <div class="right">
+        <button id="openMaker" data-icon="video">Music video</button
+        ><button id="direct">AI Director</button
+        ><button id="links" title="Connections" aria-label="Connections">
+          <span>Connections</span>
+        </button>
+        <button id="export" class="primary" data-icon="export">Export</button>
+      </div>
+    </header>
+    <main id="workspace" inert>
+      <aside class="bin panel">
+        <div class="line">
+          <h2>Media</h2>
+          <span class="pill" id="total">0</span
+          ><button
+            class="icon ghost"
+            id="import"
+            title="Import files"
+            aria-label="Import files"
+            data-icon="plus"
+          ></button>
+        </div>
+        <input type="file" id="files" multiple accept="video/*,image/*,audio/*" hidden />
+        <button id="drop" data-icon="upload">Import media</button>
+        <div id="assets"></div>
+        <div class="footer">
+          <button class="ghost" data-icon="music" id="song">Add soundtrack</button>
+          <input type="file" id="audioFile" accept="audio/*" hidden />
+          <button id="fresh" class="ghost" data-icon="plus">New project</button>
+          <div class="hint" id="dropHint">Drop video, photos or music here</div>
+        </div>
+      </aside>
+      <section class="viewer panel">
+        <div class="line">
+          <span class="micro"><i></i>Preview</span>
+          <div class="right">
+            <select id="ratio" aria-label="Aspect ratio">
+              <option value="wide">16:9 · Wide</option>
+              <option value="tall">9:16 · Vertical</option>
+              <option value="square">1:1 · Square</option>
+            </select>
+            <button
+              id="full"
+              class="ghost icon"
+              title="Full screen"
+              aria-label="Full screen"
+              data-icon="full"
+            ></button>
+          </div>
+        </div>
+        <div id="screen">
+          <canvas id="monitor" width="1280" height="720" aria-label="Video preview"></canvas
+          ><button id="empty" data-icon="plus" hidden>Add a clip or photo</button>
+        </div>
+        <div class="transport">
+          <output id="current">00:00:00</output>
+          <div>
+            <button
+              id="back"
+              title="Previous clip"
+              aria-label="Previous clip"
+              data-icon="prev"
+              class="icon ghost"
+            ></button>
+            <button
+              id="play"
+              data-icon="play"
+              aria-label="Play"
+              title="Play or pause · Space"
+            ></button>
+            <button
+              id="next"
+              title="Next clip"
+              aria-label="Next clip"
+              data-icon="next"
+              class="icon ghost"
+            ></button>
+          </div>
+          <output id="duration">00:00:00</output>
+        </div>
+      </section>
+      <aside class="inspect panel">
+        <div class="tabs">
+          <button id="clipTab" class="active">Clip</button><button id="soundTab">Music</button>
+        </div>
+        <div id="inspector">
+          <div id="clipPanel">
+            <h3 id="clipName">Choose a clip</h3>
+            <fieldset id="details">
+              <div class="pair">
+                <label>In · sec<input type="number" id="trim" min="0" step="0.1" /></label
+                ><label>Length · sec<input type="number" id="len" min=".04" step=".1" /></label>
+              </div>
+              <label
+                >Title<input
+                  type="text"
+                  id="caption"
+                  maxlength="90"
+                  placeholder="Add text to this shot"
+              /></label>
+              <label id="positionLabel"
+                >Position<select id="position">
+                  <option value="center">Center</option>
+                  <option value="lower">Lower left</option>
+                </select></label
+              >
+              <label
+                >Look<select id="look">
+                  <option value="clean">Original</option>
+                  <option value="amber">Golden hour</option>
+                  <option value="cold">Cool contrast</option>
+                  <option value="mono">Black &amp; white</option>
+                </select></label
+              >
+              <label
+                >Zoom<output id="zoomValue"></output
+                ><input type="range" id="zoom" min="100" max="250"
+              /></label>
+              <label id="panLabel"
+                >Horizontal focus<input type="range" min="0" max="100" id="pan"
+              /></label>
+              <label id="tiltLabel"
+                >Vertical focus<input type="range" min="0" max="100" id="tilt"
+              /></label>
+              <label id="clipVolumeLabel"
+                >Clip audio<output id="clipVolumeValue"></output
+                ><input type="range" id="clipVolume" min="0" max="100"
+              /></label>
+              <button id="castButton">Characters</button><button id="reset">Reset clip</button>
+            </fieldset>
+          </div>
+          <div id="soundPanel" hidden>
+            <h3 id="musicName">Soundtrack</h3>
+            <button id="lyricButton">Lyrics &amp; captions</button
+            ><button id="replaceMusic" data-icon="music">Choose music</button>
+            <fieldset id="musicFields">
+              <label
+                >Start in song · sec<input id="offset" type="number" min="0" step=".1"
+              /></label>
+              <label
+                >Song volume<output id="volumeValue"></output
+                ><input type="range" min="0" max="100" id="volume"
+              /></label>
+              <div class="pair">
+                <label>Tempo · BPM<input id="bpm" type="number" min="40" max="240" /></label>
+                <label
+                  >Beats / cut<select id="beats">
+                    <option>1</option>
+                    <option>2</option>
+                    <option>4</option>
+                    <option>8</option>
+                    <option>16</option>
+                  </select></label
+                >
+              </div>
+              <button id="sync" data-icon="pulse">Cut to beat</button>
+              <p class="hint" id="musicInfo"></p>
+              <button id="removeMusic" class="ghost">Remove music</button>
+            </fieldset>
+          </div>
+        </div>
+      </aside>
+      <section class="timeline panel">
+        <div class="line toolrow">
+          <div class="tools">
+            <button
+              class="ghost icon"
+              title="Undo"
+              aria-label="Undo"
+              id="undo"
+              data-icon="undo"
+            ></button
+            ><button
+              id="redo"
+              data-icon="redo"
+              title="Redo"
+              aria-label="Redo"
+              class="ghost icon"
+            ></button>
+            <b></b
+            ><button id="split" data-icon="split" title="Split at playhead · S" class="ghost">
+              Split
+            </button>
+            <button
+              id="duplicate"
+              class="ghost icon"
+              data-icon="duplicate"
+              title="Duplicate clip"
+              aria-label="Duplicate clip"
+            ></button>
+            <button
+              id="remove"
+              class="ghost icon"
+              data-icon="remove"
+              title="Remove clip"
+              aria-label="Remove clip"
+            ></button>
+            <b></b>
+            <button id="cutBeat" data-icon="pulse" class="ghost">Cut to beat</button>
+          </div>
+          <div class="right">
+            <span id="stats" class="hint">24 fps</span>
+            <button
+              id="minus"
+              data-icon="minus"
+              title="Zoom out"
+              aria-label="Zoom out"
+              class="ghost icon"
+            ></button>
+            <button id="fit" title="Fit timeline" class="ghost">Fit</button>
+            <button
+              id="plus"
+              data-icon="plus"
+              title="Zoom in"
+              aria-label="Zoom in"
+              class="ghost icon"
+            ></button>
+          </div>
+        </div>
+        <div class="tracks">
+          <div class="rails"><span data-icon="video"></span><span data-icon="music"></span></div>
+          <div id="scroll">
+            <div id="timeline">
+              <div id="ruler" aria-label="Seek in timeline"></div>
+              <div id="clips"></div>
+              <button id="wave" title="Select soundtrack">
+                <canvas id="waveform"></canvas><span id="trackLabel"></span>
+              </button>
+              <div id="head"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="projectDialog" aria-labelledby="projectsTitle">
+      <div class="projectTop">
+        <div class="projectHeading">
+          <h2 id="projectsTitle">Projects</h2>
+          <button id="new" class="primary" data-icon="plus">New project</button>
+          <button
+            id="closeProjects"
+            class="ghost icon"
+            aria-label="Close projects"
+            data-icon="close"
+          ></button>
+        </div>
+        <div id="projectNav">
+          <button id="recent" class="ghost" aria-pressed="true">Recent</button>
+          <button id="localFilms" class="ghost" aria-pressed="false" hidden>Films</button>
+          <button id="archived" class="ghost" aria-pressed="false">Archived</button>
+          <input
+            id="findProject"
+            type="search"
+            placeholder="Search projects"
+            aria-label="Search projects"
+          />
+        </div>
+        <div id="versionNav" hidden>
+          <button id="allProjects" class="ghost" data-icon="left">Projects</button>
+          <strong id="versionName"></strong>
+        </div>
+        <form id="createProject" hidden>
+          <input
+            id="newName"
+            type="text"
+            maxlength="80"
+            required
+            aria-label="New project name"
+            placeholder="Name your project"
+          />
+          <button id="create" class="primary">Create</button>
+          <button id="cancelCreate" type="button" class="ghost">Cancel</button>
+        </form>
+        <div id="openingProject" role="status" hidden></div>
+        <div id="projectAlert" role="alert" hidden>
+          <span></span><button id="retrySave" hidden>Retry save</button>
+        </div>
+      </div>
+      <div id="projectList"></div>
+      <div class="projectBottom">
+        <div>
+          <button id="readProject" data-icon="folder">Open project file</button>
+          <input hidden type="file" accept=".studio24" id="projectFile" />
+          <button id="archive" data-icon="export">Save project with media</button>
+          <button id="demo" class="ghost" data-icon="video">Open Afterglow demo</button>
+        </div>
+        <small>Edits stay in this browser. Save project with media downloads a .studio24 backup of
+          <strong id="backupName"></strong>.</small>
+      </div>
+    </dialog>
+    <dialog id="output">
+      <div class="line">
+        <h2>Export video</h2>
+        <button id="closeOutput" class="ghost">✕</button>
+      </div>
+      <p id="info"></p>
+      <label
+        >Resolution<select id="size">
+          <option value="1080">1080p · High quality</option>
+          <option value="720">720p · Smaller file</option>
+        </select></label
+      >
+      <p id="result">Encoded on this device. MP4 when supported, otherwise WebM.</p>
+      <progress id="progress" max="1" value="0" hidden></progress>
+      <button class="primary" id="render" data-icon="export">Export video</button
+      ><button id="cancel" hidden>Cancel</button> <a id="download" hidden>Save again</a>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="editor.mjs"></script>
+  </body>
+</html>

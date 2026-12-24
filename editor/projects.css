@@ -1,0 +1,272 @@
+#projects svg {
+  color: var(--hot);
+}
+#saved.warning {
+  color: #ffad87;
+}
+#projectDialog {
+  padding: 0;
+  width: min(760px, 96vw);
+  max-height: 88dvh;
+  background: #191a1e;
+}
+#projectDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+#projectDialog[aria-busy] {
+  cursor: progress;
+}
+#projectDialog[aria-busy] :is(button, input) {
+  pointer-events: none;
+}
+.projectTop {
+  padding: 22px 24px 0;
+}
+.projectHeading,
+#projectNav,
+#versionNav,
+#createProject,
+.projectBottom > div,
+.projectTools,
+#projectAlert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.projectHeading h2 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  margin-right: auto;
+}
+#projectNav,
+#versionNav {
+  margin: 20px 0 12px;
+  min-height: 35px;
+}
+#projectNav button {
+  color: var(--muted);
+}
+#projectNav [aria-pressed='true'] {
+  color: var(--text);
+  background: #303239;
+}
+#projectDialog input {
+  font-size: 13px;
+  background: #121316;
+  border-radius: 8px;
+}
+#findProject {
+  margin-left: auto;
+  width: 205px;
+}
+#newName {
+  flex: 1;
+}
+#createProject,
+#projectAlert {
+  margin: 12px 0;
+}
+#projectAlert {
+  color: #ffbb99;
+  line-height: 1.4;
+  font-size: 13px;
+  justify-content: space-between;
+}
+#versionName,
+.projectInfo strong {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#versionName {
+  color: var(--hot);
+}
+#projectList {
+  padding: 0 24px 16px;
+  overflow: auto;
+  min-height: 110px;
+  max-height: 52dvh;
+  scrollbar-width: thin;
+}
+#projectList p {
+  margin: 0 0 15px;
+  line-height: 1.55;
+  font-size: 13px;
+  color: var(--muted);
+}
+#projectList .noProjects {
+  padding: 36px 10px;
+  text-align: center;
+}
+.projectRow {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid #34353c;
+  background: #202126;
+  border-radius: 11px;
+}
+.projectRow + .projectRow {
+  margin-top: 8px;
+}
+.projectRow.editing {
+  border-color: #88533c;
+  background: #282321;
+}
+.projectFrame {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #131417;
+  border-radius: 6px;
+  color: var(--muted);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.projectFrame img {
+  width: 100%;
+}
+.projectFrame small {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  border-radius: 3px;
+  padding: 2px 4px;
+  font: 10px var(--mono);
+  background: #09090bce;
+  color: white;
+}
+.projectInfo strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.projectInfo small,
+.projectBottom small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #b6b7c0;
+  line-height: 1.45;
+}
+.projectBadge {
+  display: inline-block;
+  color: #ffab82;
+  font-size: 12px;
+  font-weight: 580;
+  padding: 4px 0;
+}
+.projectTools {
+  gap: 3px;
+}
+.projectTools .projectBadge {
+  margin-right: 5px;
+}
+.projectTools .openRow {
+  background: #36383f;
+  color: white;
+  padding-inline: 14px;
+}
+.projectTools .icon {
+  color: #b5b6c0;
+}
+.projectTools .icon[title='Delete permanently']:hover {
+  color: #ff997b;
+}
+.versionRow {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 14px 16px;
+}
+.versionRow .projectFrame {
+  display: none;
+}
+.projectBottom {
+  padding: 16px 24px 18px;
+  background: #16171a;
+  border-top: 1px solid var(--line);
+}
+.projectBottom > div {
+  flex-wrap: wrap;
+}
+.projectBottom small {
+  margin-top: 12px;
+}
+#demo {
+  margin-left: auto;
+}
+@media (min-width: 821px) and (max-width: 1160px), (max-width: 470px) {
+  #projects span {
+    display: none;
+  }
+}
+@media (max-width: 710px) {
+  .projectTop,
+  .projectBottom,
+  #projectList {
+    padding-inline: 14px;
+  }
+  .projectRow {
+    grid-template-columns: 98px minmax(0, 1fr);
+    gap: 9px;
+  }
+  .projectTools {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+  .versionRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #demo {
+    margin-left: 0;
+  }
+  .projectHeading h2 {
+    font-size: 20px;
+  }
+  #projectDialog button {
+    font-size: 12px;
+    gap: 5px;
+    padding: 8px;
+  }
+  #projectDialog {
+    max-height: 96dvh;
+  }
+}
+@media (max-height: 600px) {
+  #projectDialog[open] {
+    display: block;
+    overflow: auto;
+  }
+  #projectList {
+    max-height: none;
+  }
+}
+
+#projectDialog.showingHistory .projectBottom,
+#projectDialog.showingHistory #new {
+  display: none;
+}
+.versionRow .projectInfo small {
+  overflow-wrap: anywhere;
+}
+
+#openingProject {
+  color: var(--hot);
+  font-size: 13px;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.projectFrame img {
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 520px) {
+  #projectNav {
+    flex-wrap: wrap;
+  }
+  #findProject {
+    width: 100%;
+  }
+}
