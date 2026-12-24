@@ -189,7 +189,7 @@ function view(next) {
     ],
     login: [
       'Member sign in',
-      'Enter the email address on your invitation. We’ll send a one-time sign-in code.',
+      'Enter your approved email address. We’ll send a one-time code, even if your invitation hasn’t arrived.',
       'Email me a code',
       'Only approved members receive a sign-in code.',
     ],
@@ -207,7 +207,7 @@ function view(next) {
     ],
     manage: [
       'Requests',
-      'New signups appear automatically. Approve an address you recognize to send an invitation.',
+      'New requests appear automatically. Invitations may be blocked. If an approved member needs help, copy and share the sign-in link.',
     ],
   };
   const [heading, intro, label, fine] = messages[next];
@@ -327,14 +327,38 @@ function manage() {
           if (saving || !active()) return;
           if ((state !== 'approved' || p.state !== 'pending') && !confirm(text + ' for ' + p.email + '?')) return;
           const success = state === 'approved'
-            ? (me.preview ? 'Approved in preview. No email sent.' : 'Invitation sent to ' + p.email + '.')
+            ? (me.preview ? 'Approved in preview. No email sent.' : 'Approved ' + p.email + '. Invitation submitted. Delivery is unconfirmed.')
             : state === 'declined' ? 'Request declined.' : 'Access revoked.';
           save('decision', { email: p.email, state }, success);
         };
         row.append(button);
       }
-      if (p.state === 'approved') decision('Revoke access', 'revoked');
-      else {
+      if (p.state === 'approved') {
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'copySignIn';
+        copy.textContent = 'Copy sign-in link';
+        copy.onclick = async () => {
+          // Share only the public entry point. Member identity and session stay private.
+          const url = new URL('/?signin', location.origin).href;
+          try {
+            await navigator.clipboard.writeText(url);
+            if (active()) copy.textContent = 'Link copied';
+          } catch {
+            if (active()) {
+              const link = document.createElement('input');
+              link.readOnly = true;
+              link.value = url;
+              link.setAttribute('aria-label', 'Sign-in link to copy');
+              copy.replaceWith(link);
+              link.focus();
+              link.select();
+            }
+          }
+        };
+        row.append(copy);
+        decision('Revoke access', 'revoked');
+      } else {
         decision('Approve and email invitation', 'approved');
         if (p.state === 'pending') decision('Decline', 'declined');
       }

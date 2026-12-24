@@ -615,6 +615,10 @@ dialog:has(#people:not([hidden])) {
   border-block: 1px solid #fff2;
   font-size: 14px;
 }
+#people .copySignIn {
+  color: var(--hot);
+  border-color: #ff865780;
+}
 #people #refresh {
   margin: 0;
   color: var(--hot);
